@@ -1,0 +1,110 @@
+1. El comando configure exacto que usaste en cada paquete
+-Comando:
+lfs:/mnt/lfs/sources$ for d in m4-* ncurses-* bash-* coreutils-* diffutils-* file-* findutils-* \
+         gawk-* grep-* gzip-* make-* patch-* sed-* tar-* xz-*; do
+  [ -d "$d" ] && echo "== $d" && grep -m1 '^  \$ ' "$d/config.log"
+done
+grep -m1 '^  \$ ' binutils-2.47/build/config.log
+grep -m1 '^  \$ ' gcc-16.2.0/build/config.log
+
+-Salida:
+== m4-1.4.21
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== ncurses-6.6
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu --mandir=/usr/share/man --with-manpage-format=normal --with-shared --without-normal --with-cxx-shared --without-debug --without-ada --disable-stripping AWK=gawk
+== bash-5.3
+  $ ./configure --prefix=/usr --build=x86_64-pc-linux-gnu --host=x86_64-lfs-linux-gnu --without-bash-malloc --docdir=/usr/share/doc/bash-5.3
+== coreutils-9.11
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu --enable-install-program=hostname
+== diffutils-3.12
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu gl_cv_func_strcasecmp_works=yes --build=x86_64-pc-linux-gnu
+== file-5.48
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== findutils-4.11.0
+  $ ./configure --prefix=/usr --localstatedir=/var/lib/locate --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== gawk-5.4.1
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== grep-3.12
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== gzip-1.14
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu
+== make-4.4.1
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== patch-2.8
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== sed-4.10
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== tar-1.35
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu
+== xz-5.8.3
+  $ ./configure --prefix=/usr --host=x86_64-lfs-linux-gnu --build=x86_64-pc-linux-gnu --disable-static --docdir=/usr/share/doc/xz-5.8.3
+  $ ../configure --prefix=/usr --build=x86_64-pc-linux-gnu --host=x86_64-lfs-linux-gnu --disable-nls --enable-shared --enable-gprofng=no --disable-werror --enable-64-bit-bfd --enable-new-dtags --enable-default-hash-style=gnu
+  $ ../configure --build=x86_64-pc-linux-gnu --host=x86_64-lfs-linux-gnu --target=x86_64-lfs-linux-gnu --prefix=/usr --with-build-sysroot=/mnt/lfs --enable-default-pie --enable-default-ssp --disable-fixincludes --disable-nls --disable-multilib --disable-libatomic --disable-libgomp --disable-libquadmath --disable-libsanitizer --disable-libssp --disable-libvtv --enable-languages=c,c++ CXX_FOR_TARGET=x86_64-lfs-linux-gnu-gcc -nostdinc++ LDFLAGS_FOR_TARGET=-L/mnt/lfs/sources/gcc-16.2.0/build/x86_64-lfs-linux-gnu/libgcc target_configargs=gcc_cv_target_thread_file=posix
+
+2. Los programas instalados en $LFS y que son binarios para el sistema nuevo
+-Comando:
+lfs:/mnt/lfs/sources$ ls -l $LFS/usr/bin | head -40
+file $LFS/usr/bin/{bash,ls,gawk,grep,sed,tar,xz,make,gcc,ld}
+
+-Salida:
+total 652184
+-rwxr-xr-x. 1 lfs lfs    237448 Nov 27 00:29 [
+-rwxr-xr-x. 1 lfs lfs    247008 Nov 27 01:15 addr2line
+-rwxr-xr-x. 2 lfs lfs    398952 Nov 27 01:15 ar
+-rwxr-xr-x. 2 lfs lfs   3138584 Nov 27 01:15 as
+lrwxrwxrwx. 1 lfs lfs         4 Nov 27 00:41 awk -> gawk
+-rwxr-xr-x. 1 lfs lfs    367464 Nov 27 00:29 b2sum
+-rwxr-xr-x. 1 lfs lfs    271864 Nov 27 00:29 base32
+-rwxr-xr-x. 1 lfs lfs    269568 Nov 27 00:29 base64
+-rwxr-xr-x. 1 lfs lfs    219528 Nov 27 00:29 basename
+-rwxr-xr-x. 1 lfs lfs    711080 Nov 27 00:29 basenc
+-rwxr-xr-x. 1 lfs lfs   4760280 Nov 27 00:23 bash
+-r-xr-xr-x. 1 lfs lfs      6826 Nov 27 00:23 bashbug
+-rwxr-xr-x. 4 lfs lfs  19908816 Nov 27 02:02 c++
+-rwxr-xr-x. 1 lfs lfs    177640 Nov 27 01:15 c++filt
+lrwxrwxrwx. 1 lfs lfs         3 Nov 27 00:18 captoinfo -> tic
+-rwxr-xr-x. 1 lfs lfs    270048 Nov 27 00:29 cat
+lrwxrwxrwx. 1 lfs lfs         3 Nov 27 02:03 cc -> gcc
+-rwxr-xr-x. 1 lfs lfs    439672 Nov 27 00:29 chgrp
+-rwxr-xr-x. 1 lfs lfs    380272 Nov 27 00:29 chmod
+-rwxr-xr-x. 1 lfs lfs    439664 Nov 27 00:29 chown
+-rwxr-xr-x. 1 lfs lfs   1081840 Nov 27 00:29 cksum
+-rwxr-xr-x. 1 lfs lfs     20504 Nov 27 00:18 clear
+-rwxr-xr-x. 1 lfs lfs    255536 Nov 27 00:32 cmp
+-rwxr-xr-x. 1 lfs lfs    268056 Nov 27 00:29 comm
+-rwxr-xr-x. 1 lfs lfs    654424 Nov 27 00:29 cp
+-rwxr-xr-x. 1 lfs lfs  19899176 Nov 27 02:02 cpp
+-rwxr-xr-x. 1 lfs lfs    632600 Nov 27 00:29 csplit
+-rwxr-xr-x. 1 lfs lfs    367000 Nov 27 00:29 cut
+-rwxr-xr-x. 1 lfs lfs    498760 Nov 27 00:29 date
+-rwxr-xr-x. 1 lfs lfs    356664 Nov 27 00:29 dd
+-rwxr-xr-x. 1 lfs lfs    593120 Nov 27 00:29 df
+-rwxr-xr-x. 1 lfs lfs   1082984 Nov 27 00:32 diff
+-rwxr-xr-x. 1 lfs lfs    278168 Nov 27 00:32 diff3
+-rwxr-xr-x. 1 lfs lfs    853720 Nov 27 00:29 dir
+-rwxr-xr-x. 1 lfs lfs    337992 Nov 27 00:29 dircolors
+-rwxr-xr-x. 1 lfs lfs    217400 Nov 27 00:29 dirname
+-rwxr-xr-x. 1 lfs lfs   1028088 Nov 27 00:29 du
+-rwxr-xr-x. 1 lfs lfs    197232 Nov 27 00:29 echo
+-rwxr-xr-x. 1 lfs lfs       102 Nov 27 00:44 egrep
+/mnt/lfs/usr/bin/bash: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/ls:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/gawk: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/grep: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/sed:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/tar:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/xz:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/make: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/gcc:  ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/mnt/lfs/usr/bin/ld:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+
+3. Detalles propios del capítulo 6
+-Comando:
+lfs:/mnt/lfs/sources$ ls -l $LFS/bin/sh $LFS/usr/bin/cc          # enlaces creados en bash y gcc pass 2
+ls $LFS/usr/lib/libncursesw.so*            # ncurses
+
+-Salida:
+lrwxrwxrwx. 1 lfs lfs 4 Nov 27 00:23 /mnt/lfs/bin/sh -> bash
+lrwxrwxrwx. 1 lfs lfs 3 Nov 27 02:03 /mnt/lfs/usr/bin/cc -> gcc
+/mnt/lfs/usr/lib/libncursesw.so    /mnt/lfs/usr/lib/libncursesw.so.6.6
+/mnt/lfs/usr/lib/libncursesw.so.6

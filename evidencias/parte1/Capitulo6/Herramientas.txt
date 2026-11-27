@@ -1,0 +1,247 @@
+/mnt/lfs/sources/m4-1.4.21$ ls -a
+.                 AUTHORS         Makefile     TODO          cfg.mk         doc       src
+..                COPYING         Makefile.am  acinclude.m4  checks         examples  stamp-h
+.prev-version     ChangeLog       Makefile.in  aclocal.m4    config.log     lib       tests
+.tarball-version  ChangeLog-2014  NEWS         bootstrap     config.status  m4
+.version          GNUmakefile     README       build-aux     configure      maint.mk
+ABOUT-NLS         INSTALL         THANKS       c-boxes.el    configure.ac   po
+
+/mnt/lfs/sources/ncurses-6.6$ ls -a
+.         Makefile.in   announce.html.in  dist.mk      man_alias.sed  package
+..        Makefile.os2  build             doc          menu           panel
+ANNOUNCE  NEWS          c++               edit_man.sh  misc           progs
+AUTHORS   README        config.guess      form         mk-0th.awk     test
+Ada95     README.MinGW  config.log        headers.sh   mk-1st.awk
+COPYING   README.emx    config.status     include      mk-2nd.awk
+INSTALL   TO-DO         config.sub        install-sh   mk-hdr.awk
+MANIFEST  VERSION       configure         lib          ncurses
+Makefile  aclocal.m4    configure.in      man          obj_s
+
+/mnt/lfs/sources/bash-5.3$ ls -a
+.               bashhist.c       error.h        m4              siglist.c
+..              bashhist.h       error.o        mailcheck.c     siglist.h
+.build          bashhist.o       eval.c         mailcheck.h     signames.h
+.made           bashintl.h       eval.o         mailcheck.o     signames.o
+ABOUT-NLS       bashjmp.h        examples       make_cmd.c      stamp-h
+AUTHORS         bashline.c       execute_cmd.c  make_cmd.h      stringlib.c
+CHANGES         bashline.h       execute_cmd.h  make_cmd.o      stringlib.o
+COMPAT          bashline.o       execute_cmd.o  mksignames      subst.c
+COPYING         bashtypes.h      expr.c         mksignames.o    subst.h
+CWRU            bashversion      expr.o         mksyntax        subst.o
+ChangeLog       bracecomp.c      externs.h      mksyntax.c      support
+INSTALL         bracecomp.o      findcmd.c      nojobs.c        syntax.c
+MANIFEST        braces.c         findcmd.h      parse.y         syntax.h
+Makefile        braces.o         findcmd.o      parser-built    syntax.o
+Makefile.in     buildconf.h      flags.c        parser.h        test.c
+NEWS            buildconf.h.in   flags.h        patchlevel.h    test.h
+NOTES           buildsignames.o  flags.o        pathexp.c       test.o
+POSIX           buildversion.o   general.c      pathexp.h       tests
+RBASH           builtins         general.h      pathexp.o       trap.c
+README          builtins.h       general.o      pathnames.h     trap.h
+Y2K             command.h        hashcmd.c      pathnames.h.in  trap.o
+aclocal.m4      config-bot.h     hashcmd.h      pcomplete.c     unwind_prot.c
+alias.c         config-top.h     hashcmd.o      pcomplete.h     unwind_prot.h
+alias.h         config.h         hashlib.c      pcomplete.o     unwind_prot.o
+alias.o         config.h.in      hashlib.h      pcomplib.c      variables.c
+array.c         config.log       hashlib.o      pcomplib.o      variables.h
+array.h         config.status    include        po              variables.o
+array.o         configure        input.c        print_cmd.c     version.c
+array2.c        configure.ac     input.h        print_cmd.o     version.h
+arrayfunc.c     configure~       input.o        quit.h          version.o
+arrayfunc.h     conftypes.h      jobs.c         redir.c         xmalloc.c
+arrayfunc.o     copy_cmd.c       jobs.h         redir.h         xmalloc.h
+assoc.c         copy_cmd.o       jobs.o         redir.o         xmalloc.o
+assoc.h         cross-build      lib            shell.c         y.tab.c
+assoc.o         dispose_cmd.c    list.c         shell.h         y.tab.h
+autom4te.cache  dispose_cmd.h    list.o         shell.o         y.tab.o
+bash            dispose_cmd.o    locale.c       sig.c
+bashansi.h      doc              locale.o       sig.h
+bashbug         error.c          lsignames.h    sig.o
+
+/mnt/lfs/sources/coreutils-9.11$ ls -a
+.                 INSTALL                aclocal.m4      gnulib-tests
+..                Makefile               bootstrap       init.cfg
+.mailmap          Makefile.am            bootstrap.conf  lib
+.prev-version     Makefile.in            build-aux       m4
+.tarball-version  NEWS                   cfg.mk          maint.mk
+.version          README                 config.log      man
+.vg-suppressions  README-install         config.status   po
+ABOUT-NLS         THANKS                 configure       src
+AUTHORS           THANKS-to-translators  configure.ac    tests
+COPYING           THANKS.in              dist-check.mk   thanks-gen
+ChangeLog         THANKStt.in            doc
+GNUmakefile       TODO                   gl
+
+/mnt/lfs/sources/diffutils-3.12$ ls -a
+.                 GNUmakefile  TODO           configure.ac   man
+..                INSTALL      aclocal.m4     dist-check.mk  po
+.tarball-version  Makefile     bootstrap      doc            src
+ABOUT-NLS         Makefile.am  build-aux      exgettext      tests
+AUTHORS           Makefile.in  cfg.mk         gnulib-tests
+COPYING           NEWS         config.log     lib
+ChangeLog         README       config.status  m4
+ChangeLog-2008    THANKS       configure      maint.mk
+
+/mnt/lfs/sources/file-5.48$ ls -a
+.            Makefile.in        compile        depcomp         missing
+..           NEWS               config.guess   doc             python
+AUTHORS      README.DEVELOPER   config.h       install-sh      src
+COPYING      README.md          config.h.in    libmagic.pc     stamp-h1
+ChangeLog    RELEASE-PROCEDURE  config.log     libmagic.pc.in  tests
+INSTALL      TODO               config.status  libtool
+MAINT        acinclude.m4       config.sub     ltmain.sh
+Makefile     aclocal.m4         configure      m4
+Makefile.am  build              configure.ac   magic
+
+/mnt/lfs/sources/findutils-4.11.0$ ls -a
+.                 INSTALL         TODO           configure.ac  m4
+..                Makefile        aclocal.m4     doc           maint.mk
+.tarball-version  Makefile.am     build-aux      find          po
+ABOUT-NLS         Makefile.in     config.h       gl            stamp-h.in
+AUTHORS           NEWS            config.h.in    gnulib-tests  stamp-h1
+COPYING           README          config.log     init.cfg      tests
+ChangeLog         README-hacking  config.status  lib           tool-versions.txt
+GNUmakefile       THANKS          configure      locate        xargs
+
+/mnt/lfs/sources/gawk-5.4.1$ ls -a
+.            README_d      command.y      field.o       m4          re.c
+..           TODO          config.h       floatcomp.c   main.c      re.o
+.deps        aclocal.m4    config.log     floatcomp.o   main.o      replace.c
+ABOUT-NLS    array.c       config.status  floatmagic.h  missing_d   replace.o
+AUTHORS      array.o       configh.in     gawk          mpfr.c      stamp-h1
+COPYING      awk.h         configure      gawkapi.c     mpfr.o      str_array.c
+ChangeLog    awkgram.c     configure.ac   gawkapi.h     msg.c       str_array.o
+ChangeLog.0  awkgram.o     custom.h       gawkapi.o     msg.o       support
+ChangeLog.1  awkgram.y     debug.c        gawkbug       node.c      symbol.c
+INSTALL      awklib        debug.o        gawkbug.in    node.o      symbol.o
+Makefile     build-aux     doc            gawkmisc.c    nonposix.h  test
+Makefile.am  builtin.c     eval.c         gawkmisc.o    pc          version.c
+Makefile.in  builtin.o     eval.o         gettext.h     po          version.o
+NEWS         cint_array.c  ext.c          int_array.c   posix       vms
+NEWS.0       cint_array.o  ext.o          int_array.o   printf.c
+NEWS.1       cmd.h         extension      interpret.h   printf.o
+POSIX.STD    command.c     extras         io.c          profile.c
+README       command.o     field.c        io.o          profile.o
+
+/mnt/lfs/sources/grep-3.12$ ls -a
+.                 ChangeLog-2009  README-alpha  config.hin     lib
+..                GNUmakefile     THANKS        config.log     m4
+.mailmap          INSTALL         THANKS.in     config.status  maint.mk
+.tarball-version  Makefile        TODO          configure      po
+ABOUT-NLS         Makefile.am     aclocal.m4    configure.ac   src
+AUTHORS           Makefile.in     build-aux     dist-check.mk  stamp-h1
+COPYING           NEWS            cfg.mk        doc            tests
+ChangeLog         README          config.h      gnulib-tests   thanks-gen
+
+/mnt/lfs/sources/gzip-1.14$ ls -a
+.                 aclocal.m4     gunzip.1   maint.mk    version.c  zforce.1
+..                algorithm.doc  gunzip.in  revision.h  version.h  zforce.in
+.deps             bits.c         gzexe      sample      version.o  zgrep
+.tarball-version  bits.o         gzexe.1    tailor.h    zcat       zgrep.1
+AUTHORS           build-aux      gzexe.in   tests       zcat.1     zgrep.in
+COPYING           cfg.mk         gzip       trees.c     zcat.in    zip.c
+ChangeLog         config.log     gzip.1     trees.o     zcmp       zip.o
+ChangeLog-2007    config.status  gzip.c     unlzh.c     zcmp.1     zless
+GNUmakefile       configure      gzip.doc   unlzh.o     zcmp.in    zless.1
+INSTALL           configure.ac   gzip.h     unlzw.c     zdiff      zless.in
+Makefile          deflate.c      gzip.o     unlzw.o     zdiff.1    zmore
+Makefile.am       deflate.h      inflate.c  unpack.c    zdiff.in   zmore.1
+Makefile.in       deflate.o      inflate.o  unpack.o    zegrep     zmore.in
+NEWS              dfltcc.c       lib        unzip.c     zegrep.in  znew
+README            dist-check.mk  libver.a   unzip.o     zfgrep     znew.1
+THANKS            doc            lzw.h      util.c      zfgrep.in  znew.in
+TODO              gunzip         m4         util.o      zforce
+
+/mnt/lfs/sources/make-4.4.1$ ls -a
+.            NEWS            build-aux      lib
+..           README          build.cfg      m4
+ABOUT-NLS    README.Amiga    build.cfg.in   make
+AUTHORS      README.DOS      build.sh       makefile.com
+Basic.mk     README.OS2      build_w32.bat  mk
+COPYING      README.VMS      builddos.bat   po
+ChangeLog    README.W32      config.log     src
+INSTALL      README.customs  config.status  tests
+Makefile     README.zOS      configure      vms_export_symbol_test.com
+Makefile.am  SCOPTIONS       configure.ac
+Makefile.in  aclocal.m4      doc
+
+/mnt/lfs/sources/patch-2.8$ ls -a
+.                 ChangeLog-2011  README      config.log     patch.man
+..                GNUmakefile     aclocal.m4  config.status  pc
+.tarball-version  INSTALL         bootstrap   configure      src
+.version          Makefile        build-aux   configure.ac   stamp-h1
+AUTHORS           Makefile.am     cfg.mk      lib            tests
+COPYING           Makefile.in     config.h    m4
+ChangeLog         NEWS            config.hin  maint.mk
+
+/mnt/lfs/sources/sed-4.10$ ls -a
+.                 ChangeLog       THANKS          config.status  maint.mk
+..                ChangeLog-2014  THANKS.in       config_h.in    po
+.mailmap          GNUmakefile     aclocal.m4      configure      sed
+.tarball-version  INSTALL         basicdefs.h     configure.ac   stamp-h1
+.version          Makefile        bootstrap       doc            testsuite
+ABOUT-NLS         Makefile.am     bootstrap.conf  gnulib-tests   thanks-gen
+AUTHORS           Makefile.in     build-aux       init.cfg
+BUGS              NEWS            config.h        lib
+COPYING           README          config.log      m4
+
+/mnt/lfs/sources/tar-1.35$ ls -a
+.          ChangeLog    Makefile.am  TODO          config.h.in    doc  rmt
+..         ChangeLog.1  Makefile.in  acinclude.m4  config.log     gnu  scripts
+ABOUT-NLS  INSTALL      NEWS         aclocal.m4    config.status  lib  src
+AUTHORS    Make.rules   README       build-aux     configure      m4   stamp-h1
+COPYING    Makefile     THANKS       config.h      configure.ac   po   tests
+
+/mnt/lfs/sources/xz-5.8.3$ ls -a
+.               COPYING.GPLv3     NEWS        cmake          doc      po4a
+..              COPYING.LGPLv2.1  PACKAGERS   config.h       dos      src
+ABOUT-NLS       ChangeLog         README      config.h.in    doxygen  stamp-h1
+AUTHORS         INSTALL           THANKS      config.log     extra    tests
+CMakeLists.txt  INSTALL.generic   TODO        config.status  lib      windows
+COPYING         Makefile          aclocal.m4  configure      libtool
+COPYING.0BSD    Makefile.am       autogen.sh  configure.ac   m4
+COPYING.GPLv2   Makefile.in       build-aux   debug          po
+
+/mnt/lfs/sources/binutils-2.47$ ls -a
+.                       bfd           gprofng         mkdep
+..                      binutils      include         mkinstalldirs
+COPYING                 build         install-sh      move-if-change
+COPYING.LIB             compile       ld              multilib.am
+COPYING3                config        libctf          opcodes
+COPYING3.LIB            config-ml.in  libiberty       setup.com
+ChangeLog               config.guess  libsframe       sha256.sum
+ChangeLog.git           config.rpath  libtool.m4      src-release.sh
+MAINTAINERS             config.sub    ltgcc.m4        symlink-tree
+Makefile.def            configure     ltmain.sh       test-driver
+Makefile.in             configure.ac  ltoptions.m4    texinfo
+Makefile.tpl            cpu           ltsugar.m4      ylwrap
+README                  depcomp       ltversion.m4    zlib
+README-maintainer-mode  etc           lt~obsolete.m4
+SECURITY.txt            gas           makefile.vms
+ar-lib                  gprof         missing
+
+/mnt/lfs/sources/gcc-16.2.0$ ls -a
+.                   Makefile.tpl  libada        libtool-ldflags
+..                  NEWS          libatomic     libtool.m4
+.b4-config          README        libbacktrace  libvtv
+.dir-locals.el      SECURITY.txt  libcc1        ltgcc.m4
+.editorconfig       ar-lib        libcody       ltmain.sh
+.forgejo            build         libcpp        lto-plugin
+.gitattributes      c++tools      libdecnumber  ltoptions.m4
+.github             compile       libffi        ltsugar.m4
+.gitignore          config        libga68       ltversion.m4
+ABOUT-NLS           config-ml.in  libgcc        lt~obsolete.m4
+COPYING             config.guess  libgcobol     maintainer-scripts
+COPYING.LIB         config.rpath  libgfortran   missing
+COPYING.RUNTIME     config.sub    libgm2        mkdep
+COPYING3            configure     libgo         mkinstalldirs
+COPYING3.LIB        configure.ac  libgomp       move-if-change
+ChangeLog           contrib       libgrust      mpc
+ChangeLog.jit       depcomp       libiberty     mpfr
+ChangeLog.tree-ssa  fixincludes   libitm        multilib.am
+INSTALL             gcc           libobjc       symlink-tree
+LAST_UPDATED        gmp           libphobos     test-driver
+MAINTAINERS         gnattools     libquadmath   ylwrap
+MD5SUMS             gotools       libsanitizer  zlib
+Makefile.def        include       libssp
+Makefile.in         install-sh    libstdc++-v3
