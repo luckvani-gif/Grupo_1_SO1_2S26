@@ -1,0 +1,103 @@
+-Comando:
+echo 'int main(){}' | $LFS_TGT-gcc -x c - -v -Wl,--verbose &> dummy.log
+$LFS_TGT-readelf -l a.out | grep ': /lib'
+
+-Salida:
+[Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+
+-Comando:
+grep -E -o "$LFS/lib.*/S?crt[1in].*succeeded" dummy.log
+
+-Salida:
+/mnt/lfs/lib/../lib/Scrt1.o succeeded
+/mnt/lfs/lib/../lib/crti.o succeeded
+/mnt/lfs/lib/../lib/crtn.o succeeded
+
+-Comando:
+grep -B3 "^ $LFS/usr/include" dummy.log
+
+-Salida:
+#include <...> search starts here:
+ /mnt/lfs/tools/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/include
+ /mnt/lfs/tools/lib/gcc/x86_64-lfs-linux-gnu/16.2.0/include-fixed
+ /mnt/lfs/usr/include
+
+ -Comando:
+grep 'SEARCH.*/usr/lib' dummy.log |sed 's|; |\n|g'
+
+ -Salida:
+ SEARCH_DIR("=/mnt/lfs/tools/x86_64-lfs-linux-gnu/lib64")
+SEARCH_DIR("=/usr/local/lib64")
+SEARCH_DIR("=/lib64")
+SEARCH_DIR("=/usr/lib64")
+SEARCH_DIR("=/mnt/lfs/tools/x86_64-lfs-linux-gnu/lib")
+SEARCH_DIR("=/usr/local/lib")
+SEARCH_DIR("=/lib")
+SEARCH_DIR("=/usr/lib");
+
+-Comando:
+grep "/lib.*/libc.so.6 " dummy.log
+
+-Salida:
+attempt to open /mnt/lfs/usr/lib/libc.so.6 succeeded
+
+-Comando:
+grep found dummy.log
+
+-Salida:
+found ld-linux-x86-64.so.2 at /mnt/lfs/usr/lib/ld-linux-x86-64.so.2
+
+-Archivos en /mnt/lfs/sources/glibc-2.44/build:
+Makefile                  ldbl-compat-choose.h   po
+Versions.all              libBrokenLocale.map    posix
+Versions.def              libanl.map             resolv
+Versions.mk               libc-abis.h            resource
+Versions.tmp              libc-abis.stamp        rt
+Versions.v                libc-modules.h         rtld-offsets.h
+Versions.v.i              libc-modules.stmp      rtld-offsets.h.d
+abi-versions.h            libc.a                 rtld-sizes.h
+argp                      libc.map               rtld-sizes.h.d
+assert                    libc.so                runtime-linker.h
+bits                      libc.so.6              runtime-linker.stamp
+catgets                   libc_malloc_debug.map  sem_t-align.h
+config.h                  libc_nonshared.a       sem_t-align.h.d
+config.log                libc_pic.a             setjmp
+config.make               libc_pic.opts          shlib-versions.v
+config.status             libc_pic.os            shlib-versions.v.i
+conform                   libc_pic.os.clean      sigaltstack-offsets.h
+cpu-features-offsets.h    libdl.map              sigaltstack-offsets.h.d
+cpu-features-offsets.h.d  libio                  signal
+csu                       libio-macros.h         socket
+ctype                     libio-macros.h.d       soversions.i
+debug                     libm.map               soversions.mk
+debugglibc.sh             libmvec.map            stamp.o
+descr-const.h             libmvec.mk             stamp.oS
+descr-const.h.d           libnsl.map             stamp.os
+dirent                    libnss_compat.map      stdio-common
+dl-tunable-list.h         libnss_db.map          stdlib
+dl-tunable-list.stmp      libnss_dns.map         string
+dlfcn                     libnss_files.map       sunrpc
+dummy.c                   libnss_hesiod.map      support
+dummy.o                   libpthread.map         sysd-rules
+dummy.o.dt                libresolv.map          sysd-sorted
+elf                       librt.map              sysd-syscalls
+features-offsets.h        libthread_db.map       sysd-versions
+features-offsets.h.d      libutil.map            sysvipc
+first-versions.h          link-defines.h         tcb-offsets.h
+format.lds                link-defines.h.d       tcb-offsets.h.d
+gcc-macros.h              linkobj                termios
+gcc-macros.h.in           locale                 testrun.sh
+gmon                      locale-defines.h       time
+gnu                       locale-defines.h.d     time64-compat.mk
+gnulib                    localedata             time64-compat.mk.i
+hesiod                    login                  timezone
+iconv                     malloc                 tlsdesc.h
+iconvdata                 manual                 tlsdesc.h.d
+inet                      math                   ucontext_i.h
+intl                      mathvec                ucontext_i.h.d
+io                        misc                   unwindbuf.h
+jmp_buf-macros.h          nis                    unwindbuf.h.d
+jmp_buf-macros.h.d        nptl                   versions.stmp
+jmp_buf-ssp.h             nptl_db                wcsmbs
+jmp_buf-ssp.h.d           nscd                   wctype
+ld.map                    nss

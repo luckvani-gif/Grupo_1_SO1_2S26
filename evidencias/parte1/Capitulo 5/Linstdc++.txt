@@ -1,0 +1,16 @@
+drwxr-xr-x. 10 lfs lfs   4096 Nov 26 23:55 .
+drwxr-xr-x. 42 lfs lfs   4096 Nov 26 23:50 ..
+-rw-r--r--.  1 lfs lfs  27091 Nov 26 23:51 Makefile
+-rw-r--r--.  1 lfs lfs  29133 Nov 26 23:51 config.h
+-rw-r--r--.  1 lfs lfs 401085 Nov 26 23:51 config.log
+-rwxr-xr-x.  1 lfs lfs  88552 Nov 26 23:51 config.status
+drwxr-xr-x.  3 lfs lfs   4096 Nov 26 23:51 doc
+drwxr-xr-x. 13 lfs lfs   4096 Nov 26 23:51 include
+drwxr-xr-x.  3 lfs lfs   4096 Nov 26 23:52 libsupc++
+-rwxr-xr-x.  1 lfs lfs 272655 Nov 26 23:51 libtool
+drwxr-xr-x.  2 lfs lfs   4096 Nov 26 23:51 po
+drwxr-xr-x.  2 lfs lfs   4096 Nov 26 23:53 python
+drwxr-xr-x.  2 lfs lfs   4096 Nov 26 23:51 scripts
+drwxr-xr-x. 12 lfs lfs   4096 Nov 26 23:53 src
+-rw-r--r--.  1 lfs lfs     23 Nov 26 23:51 stamp-h1
+drwxr-xr-x.  2 lfs lfs   4096 Nov 26 23:51 testsuite
