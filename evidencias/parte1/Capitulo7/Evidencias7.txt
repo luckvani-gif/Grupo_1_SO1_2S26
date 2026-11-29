@@ -1,0 +1,65 @@
+== Fecha
+Fri Nov 27 09:28:37 UTC 2026
+
+== Dentro del chroot (7.4)
+Sí
+
+== Usuario
+uid=0(root) gid=0(root) groups=0(root)
+
+== Dueño root del sistema (7.2)
+drwxr-xr-x 20 root root  4096 Nov 27 08:18 /
+drwxr-xr-x  4 root root  4096 Nov 27 07:48 /etc
+drwxr-xr-x 11 root root  4096 Nov 27 07:07 /usr
+drwxr-xr-x  2 root root 12288 Nov 27 08:09 /usr/bin
+drwxr-xr-x 14 root root  4096 Nov 27 08:17 /usr/lib
+drwxr-xr-x 10 root root  4096 Nov 27 07:07 /var
+
+== Sistemas virtuales montados (7.3)
+devtmpfs /dev devtmpfs rw,seclabel,nosuid,size=5815336k,nr_inodes=1453834,mode=755,inode64 0 0
+devpts /dev/pts devpts rw,seclabel,relatime,gid=5,mode=620,ptmxmode=000 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,seclabel,relatime 0 0
+tmpfs /run tmpfs rw,seclabel,relatime,inode64 0 0
+tmpfs /dev/shm tmpfs rw,seclabel,nosuid,nodev,relatime,inode64 0 0
+
+== Estructura de directorios (7.5)
+bin   dev  home  lib64       media  opt   root  sbin     srv  tmp  var
+boot  etc  lib   lost+found  mnt    proc  run   sources  sys  usr
+
+== Archivos esenciales (7.6)
+-rw-r--r-- 1 root root 524 Nov 27 07:18 /etc/group
+-rw-r--r-- 1 root root  64 Nov 27 07:16 /etc/hosts
+lrwxrwxrwx 1 root root  17 Nov 27 07:16 /etc/mtab -> /proc/self/mounts
+-rw-r--r-- 1 root root 903 Nov 27 07:18 /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+tester:x:101:101::/home/tester:/bin/bash
+total 0
+-rw------- 1 root root 0 Nov 27 07:18 btmp
+-rw-r--r-- 1 root root 0 Nov 27 07:18 faillog
+-rw-rw-r-- 1 root utmp 0 Nov 27 07:18 lastlog
+-rw-r--r-- 1 root root 0 Nov 27 07:18 wtmp
+
+== Herramientas adicionales (7.7 a 7.12)
+msgfmt (GNU gettext-tools) 1.0
+bison (GNU Bison) 3.8.2
+perl v5.44.0
+Python 3.14.7
+texi2any (GNU texinfo) 7.3
+findmnt from util-linux 2.42.2
+/usr/bin/msgfmt:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/usr/bin/bison:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/usr/bin/perl:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+/usr/bin/python3:  symbolic link to python3.14
+/usr/bin/makeinfo: symbolic link to texi2any
+/usr/bin/findmnt:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.10.0, with debug_info, not stripped
+
+== Limpieza (7.15.1)
+ls: cannot access '/tools': No such file or directory
+Archivos .la restantes: 0
+4.0K    /usr/share/doc
+4.0K    /usr/share/info
+4.0K    /usr/share/man
+
+== Fuentes
+ls: cannot access '/sources/*/': No such file or directory
