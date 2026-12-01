@@ -1,0 +1,52 @@
+		=== g++ Summary ===
+
+# of expected passes		267590
+# of unexpected failures	33
+# of expected failures		2373
+# of unsupported tests		2023
+/sources/gcc-16.2.0/build/gcc/xg++  version 16.2.0 (GCC) 
+
+--
+		=== gcc Summary ===
+
+# of expected passes		218832
+# of unexpected failures	39
+# of unexpected successes	2
+# of expected failures		1569
+# of unsupported tests		3992
+/sources/gcc-16.2.0/build/gcc/xgcc  version 16.2.0 (GCC) 
+--
+		=== libatomic Summary ===
+
+# of expected passes		54
+		=== libgomp tests ===
+
+
+Running target unix
+
+		=== libgomp Summary ===
+
+# of expected passes		6123
+# of expected failures		46
+# of unsupported tests		487
+		=== libitm tests ===
+
+
+--
+		=== libitm Summary ===
+
+# of expected passes		44
+# of expected failures		3
+# of unsupported tests		1
+		=== libstdc++ tests ===
+
+
+--
+		=== libstdc++ Summary ===
+
+# of expected passes		18597
+# of expected failures		122
+# of unsupported tests		478
+
+Compiler version: 16.2.0 (GCC) 
+Platform: x86_64-pc-linux-gnu
