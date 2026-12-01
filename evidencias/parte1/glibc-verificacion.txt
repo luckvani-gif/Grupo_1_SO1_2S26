@@ -1,0 +1,12 @@
+===== VERIFICACION SCRT1 / SCRTI / SCRTN =====
+tuvo éxito el intento de abrir /usr/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../lib/Scrt1.o
+tuvo éxito el intento de abrir /usr/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../lib/crti.o
+tuvo éxito el intento de abrir /usr/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../lib/crtn.o
+
+===== VERIFICACION LIBC.SO.6 =====
+tuvo éxito el intento de abrir /usr/lib/libc.so.6
+/usr/lib/libc.so.6
+ld-linux-x86-64.so.2 necesario para /usr/lib/libc.so.6
+
+===== VERIFICACION SE HA ENCONTRADO =====
+se ha encontrado ld-linux-x86-64.so.2 en /usr/lib/ld-linux-x86-64.so.2
