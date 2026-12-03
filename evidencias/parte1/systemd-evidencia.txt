@@ -1,0 +1,8 @@
+===== /etc/systemd/system/getty@tty1.service.d/noclear.conf =====
+[Service]
+TTYVTDisallocate=no
+
+===== /etc/systemd/coredump.conf.d/maxuse.conf =====
+[Coredump]
+MaxUse=5G
+
