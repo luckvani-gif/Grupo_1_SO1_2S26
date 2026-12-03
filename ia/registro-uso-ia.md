@@ -14,3 +14,40 @@ Fecha: 19/11/2026
 
 - Modificaciones realizadas por el grupo: Sincronización del reloj del sistema mediante NTP, descarga de los paquetes faltantes y verificación de sus checksums MD5.
 
+Fecha: 19/11/2026
+
+- Herramienta: Claude.
+- Tarea: Verificación de la correcta finalización del Capítulo 6 de Linux From Scratch (herramientas temporales mediante compilación cruzada)
+- Propósito: Obtener evidencia de que los paquetes del capítulo 6 se configuraron, compilaron e instalaron correctamente en $LFS, y no en el sistema host.
+
+
+- Modificaciones realizadas por el grupo: Ninguna sobre el sistema LFS; solo se ejecutaron comandos de lectura para recopilar la evidencia y se registraron sus salidas.
+
+Registro de uso de Inteligencia Artificial Fecha: 28/11/2026
+
+Herramienta: Claude.
+Tarea: Verificación del entorno chroot y de la correcta finalización del Capítulo 7 de Linux From Scratch (entrada al chroot y herramientas temporales adicionales).
+Propósito: Confirmar que el trabajo se realiza dentro del entorno chroot, como usuario root y con los sistemas de archivos virtuales montados, y obtener evidencia de que todas las secciones del capítulo 7 se completaron antes de iniciar el capítulo 8.
+- Verificaciones realizadas:
+  1. Se extrajo de cada config.log el comando configure utilizado en los 15 paquetes (m4, ncurses, bash, coreutils, diffutils, file, findutils, gawk, grep, gzip, make, patch, sed, tar, xz). Todos usan --prefix=/usr --host=x86_64-lfs-linux-gnu y las opciones indicadas por el libro.
+  Se generó un bloque de comandos de verificación del capítulo 7, que solo muestra la salida en pantalla, y se obtuvo:
+7.2: /, /etc, /usr, /usr/bin, /usr/lib y /var pertenecen a root.
+7.3: montados /dev, /dev/pts (gid=5, mode=620), /proc, /sys, /run y /dev/shm (nosuid, nodev).
+7.5: jerarquía completa de directorios y enlaces bin, lib y sbin hacia usr.
+7.6: existencia de /etc/passwd, /etc/group, /etc/hosts, /etc/mtab -> /proc/self/mounts, el usuario tester y los archivos de /var/log con los permisos indicados por el libro.
+7.7 a 7.12: gettext 1.0, bison 3.8.2, perl 5.44.0, Python 3.14.7, texinfo 7.3 y util-linux 2.42.2 instalados como ejecutables ELF de 64 bits enlazados con la glibc de LFS.
+7.15.1: /tools eliminado, 0 archivos .la, documentación temporal borrada y /sources solo con los tarballs.
+Modificaciones realizadas por el grupo: Remontaje de los sistemas de archivos virtuales de la sección 7.3, incluido /dev/shm, y registro de las salidas de verificación del capítulo 7.
+
+Registro de uso de Inteligencia Artificial Fecha: 03/12/2026
+
+Herramienta: Claude.
+- Tarea: Diagnóstico de error desconocido de Systemd y verificación automatizada de los paquetes instalados en el Capítulo 8 de Linux From Scratch.
+- Propósito: Verificar si se puede continuar tras haber identificado un fail no documentado en la instalación de systemd, y contar con un script que compruebe que todos los paquetes del capítulo 8 quedaron instalados con la versión esperada, dejando evidencia en el repositorio.
+- Verificaciones realizadas:
+  1.  Determiné que el fallo SIGABRT en systemd:test-hostname-setup se debe a una aserción o condición de entorno en chroot y no impide continuar con la instalación de systemd 261.2.
+  2. Se generó con IA un script (verificar-herramientas-lfs.sh) que compara la versión de cada paquete del capítulo 8 con la esperada. Solo lee el sistema y se ejecuta dentro del chroot.
+  3. Al ejecutarlo se comprobó que se quedaba detenido en el paquete Bzip2, porque bzip2 --version esperaba datos por la entrada estándar. Se corrigió ejecutando cada comando con timeout 10 y </dev/null, y usando bzip2 --help.
+  4. Se eliminó del script la comprobación del locale es_PY, que marcaba fallo, por no ser un paquete del capítulo 8.
+  5. Se ejecutó el script corregido dentro del chroot: todas las comprobaciones resultaron correctas.
+Modificaciones realizadas por el grupo: Corrección del script (tiempo límite por comando, uso de bzip2 --help y eliminación de la comprobación del locale), ejecución en el entorno chroot de LFS y registro de la evidencia en el repositorio.

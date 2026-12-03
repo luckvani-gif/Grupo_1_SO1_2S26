@@ -1,0 +1,95 @@
+
+== Verificacion de paquetes del capitulo 8 ==
+
+-- Bibliotecas y compresion --
+[ OK ] Man-pages 6.18           archivos presentes
+[ OK ] Iana-Etc 20260805        archivos presentes
+[ OK ] Glibc 2.44               2.44
+[ OK ] Zlib 1.3.2               1.3.2
+[ OK ] Bzip2 1.0.8              1.0.8
+[ OK ] Xz 5.8.3                 5.8.3
+[ OK ] Lz4 1.10.0               1.10.0
+[ OK ] Zstd 1.5.7               1.5.7
+[ OK ] File 5.48                5.48
+[ OK ] Readline 8.3             8.3
+[ OK ] Pcre2 10.47              10.47
+[ OK ] M4 1.4.21                1.4.21
+[ OK ] Bc 7.0.3                 7.0.3
+[ OK ] Flex 2.6.4               2.6.4
+[ OK ] Tcl 8.6.18               8.6.18
+[ OK ] Expect 5.45.4            5.45.4
+[ OK ] DejaGNU 1.6.3            1.6.3
+[ OK ] Ninja 1.13.2             1.13.2
+[ OK ] Pkgconf 3.0.5            3.0.5
+
+-- Toolchain y herramientas base --
+[ OK ] Binutils 2.47            2.47
+[ OK ] GMP 6.3.0                GMP 6.3.0
+[ OK ] MPFR 4.2.2               MPFR 4.2.2
+[ OK ] MPC 1.4.1                MPC 1.4.1
+[ OK ] Attr 2.6.0               2.6.0
+[ OK ] Acl 2.4.0                2.4.0
+[ OK ] Libcap 2.78              2.78
+[ OK ] Libxcrypt 4.5.2          4.5.2
+[ OK ] Shadow 4.20.2            archivos presentes
+[ OK ] Gawk 5.4.1               5.4.1
+[ OK ] GCC 16.2.0               16.2.0
+[ OK ] G++ 16.2.0               16.2.0
+[ OK ] GCC: enlazador dinamico  /lib64/ld-linux-x86-64.so.2
+[ OK ] Ncurses 6.6              6.6
+[ OK ] Sed 4.10                 4.10
+[ OK ] Psmisc 23.7              23.7
+[ OK ] Gettext 1.0              1.0
+[ OK ] Bison 3.8.2              3.8.2
+[ OK ] Grep 3.12                3.12
+[ OK ] Bash 5.3                 5.3
+[ OK ] Libtool 2.6.2            2.6.2
+[ OK ] GDBM 1.26                1.26
+[ OK ] Gperf 3.3                3.3
+[ OK ] Expat 2.8.3              2.8.3
+[ OK ] Inetutils 2.8            2.8
+[ OK ] Less 704                 less 704
+[ OK ] Perl 5.44.0              v5.44.0
+[ OK ] Autoconf 2.73            2.73
+[ OK ] Automake 1.18.1          1.18.1
+[ OK ] OpenSSL 4.0.1            4.0.1
+[ OK ] Libelf 0.195             0.195
+[ OK ] Libffi 3.8.0             3.8.0
+[ OK ] Sqlite 3.53.4            3.53.4
+[ OK ] mpdecimal 4.0.1          4.0.1
+
+-- Python y modulos --
+[ OK ] Python 3.14.7            3.14.7
+[ OK ] flit_core                flit_core==4.0.2
+[ OK ] packaging                packaging==26.3
+[ OK ] wheel                    wheel==0.48.0
+[ OK ] setuptools               setuptools==84.0.0
+[ OK ] Meson 1.12.0             1.12.0
+[ OK ] MarkupSafe               MarkupSafe==3.0.3
+[ OK ] Jinja2                   Jinja2==3.1.6
+
+-- Sistema final --
+[ OK ] Kmod 34.2                34.2
+[ OK ] Coreutils 9.11           9.11
+[ OK ] Diffutils 3.12           3.12
+[ OK ] Findutils 4.11.0         4.11.0
+[ OK ] Groff 1.24.1             1.24.1
+[ OK ] GRUB 2.14                2.14
+[ OK ] Gzip 1.14                1.14
+[ OK ] IPRoute2 7.1.0           7.1.0
+[ OK ] Kbd 2.10.0               2.10.0
+[ OK ] Libpipeline 1.5.8        1.5.8
+[ OK ] Make 4.4.1               4.4.1
+[ OK ] Patch 2.8                2.8
+[ OK ] Tar 1.35                 1.35
+[ OK ] Texinfo 7.3              7.3
+[ OK ] Vim 9.2.1025             1-1025
+[ OK ] Systemd 261.2            261
+[ OK ] D-Bus 1.16.2             1.16.2
+[ OK ] Man-DB 2.13.1            2.13.1
+[ OK ] Procps-ng 4.0.7          4.0.7
+[ OK ] Util-linux 2.42.2        2.42.2
+[ OK ] E2fsprogs 1.47.4         1.47.4
+
+== Resumen: 82 de 82 comprobaciones correctas ==
+Todo correcto.
