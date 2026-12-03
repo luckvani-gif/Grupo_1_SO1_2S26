@@ -1,0 +1,21 @@
+29d28
+< trap -- 'echo USR1' SIGUSR1
+30a30
+> trap -- 'echo USR1' SIGUSR1
+36d35
+< trap -- 'echo USR1' SIGUSR1
+37a37
+> trap -- 'echo USR1' SIGUSR1
+254a255
+> ./exec17.sub: line 37: 4: Bad file descriptor
+264a266
+> ./exec17.sub: line 61: 4: Bad file descriptor
+391,392c391
+< ./printf7.sub: line 88: printf: Value too large for defined data type
+<
+---
+> XY
+36a37
+> ./set-x1.sub: line 18: BASH_XTRACEFD: 4: invalid value for trace file descriptor
+
+Las diferencias detectadas corresponden a ajustes de orden/descriptores del entorno y casos puntuales aceptables en LFS, por lo que continuamos con la instalación de Bash.

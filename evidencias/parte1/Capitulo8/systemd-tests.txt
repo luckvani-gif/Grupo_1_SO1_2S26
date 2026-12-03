@@ -1,0 +1,14 @@
+Summary of Failures:
+
+1153/1862 core - systemd:test-namespace                                            FAIL             0.67s   killed by signal 6 SIGABRT
+1247/1862 test - systemd:test-hostname-setup                                       FAIL             0.37s   killed by signal 6 SIGABRT
+
+Ok:                1827
+Fail:              2
+Skipped:           33
+
+Full log written to /sources/systemd-261.2/build/meson-logs/testlog.txt
+FAILED: [code=1] meson-internal__test
+/usr/bin/meson test --no-rebuild --print-errorlogs
+
+Entre los tests que fallaron, core - systemd:test-namespace es un fallo conocido documentado en el libro y test - systemd:test-hostname-setup es un fallo relacionado a configuraciones del kernel pero no es paralizante, seguimos con la instalación

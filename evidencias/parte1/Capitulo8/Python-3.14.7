@@ -1,0 +1,50 @@
+Ran 3 tests in 18.874s
+
+OK
+2 tests failed again:
+    test_urllib2 test_urllibnet
+
+== Tests result: FAILURE then FAILURE ==
+
+10 slowest tests:
+- test.test_multiprocessing_spawn.test_processes: 1 min 43 sec
+- test.test_concurrent_futures.test_process_pool: 1 min 31 sec
+- test_imaplib: 1 min 25 sec
+- test.test_multiprocessing_forkserver.test_processes: 1 min 23 sec
+- test_logging: 54.8 sec
+- test.test_multiprocessing_forkserver.test_misc: 52.2 sec
+- test.test_multiprocessing_spawn.test_manager: 52.1 sec
+- test.test_multiprocessing_spawn.test_misc: 52.0 sec
+- test_socket: 49.3 sec
+- test.test_multiprocessing_fork.test_processes: 45.1 sec
+
+27 tests skipped:
+    test.test_asyncio.test_windows_events
+    test.test_asyncio.test_windows_utils test.test_gdb.test_backtrace
+    test.test_gdb.test_cfunction test.test_gdb.test_cfunction_full
+    test.test_gdb.test_misc test.test_gdb.test_pretty_print
+    test_android test_apple test_devpoll test_dtrace
+    test_free_threading test_idle test_kqueue test_launcher
+    test_msvcrt test_startfile test_tcl test_tkinter test_ttk
+    test_ttk_textonly test_turtle test_winapi test_winconsoleio
+    test_winreg test_winsound test_wmi
+
+3 tests skipped (resource denied):
+    test_peg_generator test_xpickle test_zipfile64
+
+4 re-run tests:
+    test.test_concurrent_futures.test_process_pool test_os
+    test_urllib2 test_urllibnet
+
+2 tests failed:
+    test_urllib2 test_urllibnet
+
+460 tests OK.
+
+Total duration: 7 min 10 sec
+Total tests: run=48,275 failures=5 skipped=2,217
+Total test files: run=493/492 failed=2 skipped=27 resource_denied=3 rerun=4
+Result: FAILURE then FAILURE
+make: *** [Makefile:2445: test] Error 2
+
+ los test: test_urllib2 y test_urllibnet son fallos conocidos del environment de LFS, continuamos con la instalación.
