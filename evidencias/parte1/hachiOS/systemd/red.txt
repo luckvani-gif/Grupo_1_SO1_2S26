@@ -1,0 +1,11 @@
+== PUERTO Y PROCESO ==
+LISTEN 0      0            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=493,fd=6))
+LISTEN 0      0                  *:22              *:*    users:(("sshd",pid=493,fd=7))
+== UNIDAD DEL PROCESO 493 ==
+0::/system.slice/sshd.service
+    PID USER     COMMAND
+    493 root     sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+== IP ==
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    inet 192.168.0.17/24 metric 1024 brd 192.168.0.255 scope global dynamic eth0
+       valid_lft 2771sec preferred_lft 2771sec

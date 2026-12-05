@@ -1,0 +1,44 @@
+== PID 1 ==
+    PID COMMAND         COMMAND
+      1 systemd         /sbin/init
+== DEPENDENCIAS ==
+Requires=sysinit.target system.slice
+Wants=
+WantedBy=multi-user.target
+After=system.slice systemd-journald.socket network.target sysinit.target basic.target
+== SUPERVISION: se mata el proceso principal ==
+MainPID=228
+MainPID=493
+NRestarts=1
+active
+== LOGS ==
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 280 (sshd-session) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 281 (bash) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 294 (bash) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 483 (bash) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 484 (tee) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 489 (sleep) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: Starting OpenSSH Daemon...
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 278 (sshd-session) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 280 (sshd-session) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 281 (bash) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 294 (bash) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 483 (bash) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 484 (tee) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: Found left-over process 489 (sleep) in control group while starting unit. Ignoring.
+Dec 05 03:52:31 hachios systemd[1]: sshd.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Dec 05 03:52:31 hachios systemd[1]: Started OpenSSH Daemon.
+Dec 05 03:52:31 hachios sshd[493]: Server listening on 0.0.0.0 port 22.
+Dec 05 03:52:31 hachios sshd[493]: Server listening on :: port 22.
