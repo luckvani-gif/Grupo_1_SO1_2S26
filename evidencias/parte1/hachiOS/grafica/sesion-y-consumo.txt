@@ -1,0 +1,28 @@
+== Fecha
+Sat Dec  5 06:19:59 AM UTC 2026
+== Procesos graficos
+    PID USER       RSS %CPU %MEM COMMAND
+  39580 root      2680  0.0  0.0 xinit
+  39584 root     12280  0.2  0.1 fluxbox
+  39587 root     12328  0.0  0.1 xterm
+== Memoria CON sesion grafica
+               total        used        free      shared  buff/cache   available
+Mem:            11Gi       324Mi        10Gi       500Ki       595Mi        11Gi
+Swap:             0B          0B          0B
+== Pantalla
+X.Org version: 21.1.24
+  dimensions:    1280x800 pixels (338x211 millimeters)
+  depth of root window:    24 planes
+== Memoria SIN sesion grafica
+               total        used        free      shared  buff/cache   available
+Mem:            11Gi       226Mi        10Gi       496Ki       596Mi        11Gi
+Swap:             0B          0B          0B
+== Procesos graficos (incluye servidor X)
+Sat Dec  5 06:22:55 AM UTC 2026
+    PID USER       RSS %CPU %MEM COMMAND
+  39730 root      2736  0.0  0.0 xinit
+  39731 root     114172 3.1  0.9 X
+  39734 root     12356  0.7  0.1 fluxbox
+  39737 root     12368  0.1  0.1 xterm
+== Renderizador
+[  3295.732] (II) modeset(0): glamor X acceleration enabled on softpipe

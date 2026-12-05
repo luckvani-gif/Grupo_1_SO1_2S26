@@ -1,0 +1,53 @@
+== Versiones
+X.Org X Server 1.21.1.24
+Fluxbox 1.3.7 : (c) 2001-2015 Fluxbox Team 
+
+XTerm(411)
+libdrm 2.4.134
+dri 26.1.7
+x11 1.8.13
+xcb 1.17.0
+freetype2 26.6.20
+fontconfig 2.18.3
+libinput 1.31.3
+== Driver grafico
+[  2962.135] (==) Matched modesetting as autoconfigured driver 1
+[  2962.135] (II) LoadModule: "modesetting"
+[  2962.135] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[  2962.135] (II) Module modesetting: vendor="X.Org Foundation"
+[  2962.135] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[  2962.135] (II) modeset(0): using drv /dev/dri/card0
+[  2962.135] (II) modeset(0): Creating default Display subsection in Screen section
+[  2962.135] (==) modeset(0): Depth 24, (==) framebuffer bpp 32
+[  2962.135] (==) modeset(0): RGB weight 888
+[  2962.135] (==) modeset(0): Default visual is TrueColor
+[  2962.135] (II) Loading sub module "glamoregl"
+[  2962.135] (II) LoadModule: "glamoregl"
+[  2962.135] (II) Loading /usr/lib/xorg/modules/libglamoregl.so
+[  2962.135] (II) Module glamoregl: vendor="X.Org Foundation"
+[  2962.182] (II) modeset(0): glamor: Using OpenGL 3.3 context.
+== Bibliotecas que usa fluxbox
+	linux-vdso.so.1 (0x00007f02b6d26000)
+	libfontconfig.so.1 => /usr/lib/libfontconfig.so.1 (0x00007f02b6ae4000)
+	libfreetype.so.6 => /usr/lib/libfreetype.so.6 (0x00007f02b6a0c000)
+	libImlib2.so.1 => /usr/lib/libImlib2.so.1 (0x00007f02b698d000)
+	libXrandr.so.2 => /usr/lib/libXrandr.so.2 (0x00007f02b697f000)
+	libXext.so.6 => /usr/lib/libXext.so.6 (0x00007f02b696a000)
+	libXft.so.2 => /usr/lib/libXft.so.2 (0x00007f02b694e000)
+	libXinerama.so.1 => /usr/lib/libXinerama.so.1 (0x00007f02b6947000)
+	libXpm.so.4 => /usr/lib/libXpm.so.4 (0x00007f02b6933000)
+	libX11.so.6 => /usr/lib/libX11.so.6 (0x00007f02b67e1000)
+	libXrender.so.1 => /usr/lib/libXrender.so.1 (0x00007f02b67d5000)
+	libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007f02b650e000)
+	libm.so.6 => /usr/lib/libm.so.6 (0x00007f02b63f2000)
+	libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007f02b63c2000)
+	libc.so.6 => /usr/lib/libc.so.6 (0x00007f02b61cb000)
+	libz.so.1 => /usr/lib/libz.so.1 (0x00007f02b61ab000)
+	libbz2.so.1.0 => /usr/lib/libbz2.so.1.0 (0x00007f02b6197000)
+	libexpat.so.1 => /usr/lib/libexpat.so.1 (0x00007f02b6166000)
+	libX11-xcb.so.1 => /usr/lib/libX11-xcb.so.1 (0x00007f02b6161000)
+	libxcb-shm.so.0 => /usr/lib/libxcb-shm.so.0 (0x00007f02b615a000)
+	libxcb.so.1 => /usr/lib/libxcb.so.1 (0x00007f02b612f000)
+	libXau.so.6 => /usr/lib/libXau.so.6 (0x00007f02b6129000)
+	libXdmcp.so.6 => /usr/lib/libXdmcp.so.6 (0x00007f02b6121000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f02b6d28000)
