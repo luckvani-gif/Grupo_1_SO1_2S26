@@ -1,0 +1,10 @@
+Sat Dec  5 02:46:20 AM UTC 2026
+ 02:46:20 up 7 min,  2 users,  load average: 0.00, 0.00, 0.00
+active
+enabled
+LISTEN 0      0            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=228,fd=6))
+LISTEN 0      0                  *:22              *:*    users:(("sshd",pid=228,fd=7))
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -2 b283571b1d7a405ab6a8f7b5810a90f4 Sat 2026-12-05 00:28:46 UTC Sat 2026-12-05 01:01:10 UTC
+ -1 f27c0f69bb9c45edb0c9a3db60570813 Sat 2026-12-05 01:13:30 UTC Sat 2026-12-05 01:48:07 UTC
+  0 00cfdb209e504a74936854bc3d766e26 Sat 2026-12-05 02:38:54 UTC Sat 2026-12-05 02:46:13 UTC

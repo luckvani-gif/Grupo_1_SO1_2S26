@@ -1,0 +1,66 @@
+== FECHA ==
+Sat Dec  5 01:43:35 AM UTC 2026
+== SISTEMA ==
+7.1.8
+    PID TTY          TIME CMD
+      1 ?        00:00:02 systemd
+== UNIT ==
+[Unit]
+Description=OpenSSH Daemon
+After=network.target
+
+[Service]
+ExecStartPre=/usr/bin/ssh-keygen -A
+ExecStart=/usr/sbin/sshd -D
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+== DETENER ==
+inactive
+== INICIAR ==
+active
+== REINICIAR ==
+active
+== HABILITADO ==
+enabled
+== ESTADO ==
+● sshd.service - OpenSSH Daemon
+     Loaded: loaded (/etc/systemd/system/sshd.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-05 01:43:35 UTC; 42ms ago
+ Invocation: 5c46c112ed4c4beca893d7a138ab38bd
+    Process: 16024 ExecStartPre=/usr/bin/ssh-keygen -A (code=exited, status=0/SUCCESS)
+   Main PID: 16026 (sshd)
+      Tasks: 1 (limit: 14016)
+     Memory: 1.2M (peak: 1.8M)
+        CPU: 38ms
+     CGroup: /system.slice/sshd.service
+             └─16026 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 05 01:43:35 hachios systemd[1]: Starting OpenSSH Daemon...
+Dec 05 01:43:35 hachios systemd[1]: Started OpenSSH Daemon.
+Dec 05 01:43:35 hachios sshd[16026]: Server listening on 0.0.0.0 port 22.
+Dec 05 01:43:35 hachios sshd[16026]: Server listening on :: port 22.
+== PUERTO ==
+LISTEN 0      0            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=16026,fd=6))
+LISTEN 0      0                  *:22              *:*    users:(("sshd",pid=16026,fd=7))
+== LOGS ==
+Dec 05 01:43:03 hachios systemd[1]: Starting OpenSSH Daemon...
+Dec 05 01:43:03 hachios systemd[1]: Started OpenSSH Daemon.
+Dec 05 01:43:03 hachios sshd[15993]: Server listening on 0.0.0.0 port 22.
+Dec 05 01:43:03 hachios sshd[15993]: Server listening on :: port 22.
+Dec 05 01:43:35 hachios sshd[15993]: Received signal 15; terminating.
+Dec 05 01:43:35 hachios systemd[1]: Stopping OpenSSH Daemon...
+Dec 05 01:43:35 hachios systemd[1]: sshd.service: Deactivated successfully.
+Dec 05 01:43:35 hachios systemd[1]: Stopped OpenSSH Daemon.
+Dec 05 01:43:35 hachios systemd[1]: Starting OpenSSH Daemon...
+Dec 05 01:43:35 hachios systemd[1]: Started OpenSSH Daemon.
+Dec 05 01:43:35 hachios systemd[1]: Stopping OpenSSH Daemon...
+Dec 05 01:43:35 hachios systemd[1]: sshd.service: Deactivated successfully.
+Dec 05 01:43:35 hachios systemd[1]: Stopped OpenSSH Daemon.
+Dec 05 01:43:35 hachios systemd[1]: Starting OpenSSH Daemon...
+Dec 05 01:43:35 hachios systemd[1]: Started OpenSSH Daemon.
+Dec 05 01:43:35 hachios sshd[16026]: Server listening on 0.0.0.0 port 22.
+Dec 05 01:43:35 hachios sshd[16026]: Server listening on :: port 22.
