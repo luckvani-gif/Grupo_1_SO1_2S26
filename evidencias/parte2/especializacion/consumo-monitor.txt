@@ -1,0 +1,7 @@
+Consumo segun systemd
+MemoryCurrent=7237632
+CPUUsageNSec=354183000
+TasksCurrent=1
+Proceso python del monitor
+    PID %CPU   RSS CMD
+  41559  0.0 14288 /usr/bin/python3 /usr/local/lib/monitor/monitor.py /etc/monitor/config.json

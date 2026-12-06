@@ -1,0 +1,19 @@
+inactive
+active
+active
+enabled
+Procesos del monitor
+    PID USER     COMMAND
+  41559 monitor  python3
+Dec 06 21:54:49 hachios python3[41527]: cpu=0.0% mem=2.0% disco=36.3%
+Dec 06 21:55:20 hachios python3[41527]: cpu=1.3% mem=2.0% disco=36.3%
+Dec 06 21:55:44 hachios systemd[1]: Stopping Monitor de hachiOS (CPU, memoria, disco y servicios)...
+Dec 06 21:55:44 hachios systemd[1]: monitor.service: Deactivated successfully.
+Dec 06 21:55:44 hachios systemd[1]: Stopped Monitor de hachiOS (CPU, memoria, disco y servicios).
+Dec 06 21:55:44 hachios systemd[1]: Started Monitor de hachiOS (CPU, memoria, disco y servicios).
+Dec 06 21:55:44 hachios systemd[1]: Stopping Monitor de hachiOS (CPU, memoria, disco y servicios)...
+Dec 06 21:55:44 hachios systemd[1]: monitor.service: Deactivated successfully.
+Dec 06 21:55:44 hachios systemd[1]: Stopped Monitor de hachiOS (CPU, memoria, disco y servicios).
+Dec 06 21:55:44 hachios systemd[1]: Started Monitor de hachiOS (CPU, memoria, disco y servicios).
+Ultima medicion guardada
+{"fecha": "2026-12-06 21:55:19 UTC", "cpu": 1.3, "memoria": 2.0, "disco": 36.3, "servicios": {"sshd": "active"}, "alertas": []}
