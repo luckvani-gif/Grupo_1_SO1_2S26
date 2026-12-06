@@ -1,0 +1,107 @@
+- Fecha
+Sun Dec  6 10:29:20 PM UTC 2026
+- Cuentas con UID 0
+root
+- Cuentas con shell de login
+root:0:/bin/bash
+admin:1000:/bin/bash
+- Contrasenas vacias (solo nombres)
+- Permisos de archivos de identidad
+-rw-r--r-- 1 root root  550 Dec  6 21:53 /etc/group
+-r-------- 1 root root  479 Dec  6 21:53 /etc/gshadow
+-rw-r--r-- 1 root root 1008 Dec  6 21:53 /etc/passwd
+-r-------- 1 root root  589 Dec  6 21:53 /etc/shadow
+- Grupos admin/wheel
+wheel:x:97:
+admin:x:1000:
+- Puertos en escucha
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      0            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=233,fd=6))
+LISTEN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=152,fd=25))
+LISTEN 0      0         127.0.0.53:53        0.0.0.0:*    users:(("systemd-resolve",pid=152,fd=23))
+LISTEN 0      0            0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=152,fd=14))
+LISTEN 0      0                  *:22              *:*    users:(("sshd",pid=233,fd=7))
+LISTEN 0      0                  *:5355            *:*    users:(("systemd-resolve",pid=152,fd=16))
+- SSH efectivo
+- Journal persistente
+/var/log/journal
+ -2 00cfdb209e504a74936854bc3d766e26 Sat 2026-12-05 02:38:54 UTC Sat 2026-12-05 04:40:47 UTC
+ -1 20e29c48f9ac4ef38ba44e315d3f505e Sat 2026-12-05 06:43:57 UTC Sat 2026-12-05 05:26:14 UTC
+  0 2193b5beba774d16935ad1b4f4838d1e Sat 2026-12-05 08:15:21 UTC Sun 2026-12-06 22:29:00 UTC
+- Kernel
+7.1.8
+kernel.randomize_va_space = 2
+kernel.kptr_restrict = 0
+kernel.dmesg_restrict = 0
+fs.protected_symlinks = 1
+fs.protected_hardlinks = 1
+fs.suid_dumpable = 2
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.accept_redirects = 1
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.tcp_syncookies = 1
+/tmp y /var/tmp
+drwxrwxrwt 7 root root  160 Dec  6 22:00 /tmp
+drwxrwxrwt 3 root root 4096 Dec  6 19:30 /var/tmp
+- SUID/SGID
+/usr/libexec/ssh-keysign
+/usr/libexec/dbus-daemon-launch-helper
+/usr/bin/passwd
+/usr/bin/ping
+/usr/bin/su
+/usr/bin/ping6
+/usr/bin/chsh
+/usr/bin/newgrp
+/usr/bin/mount
+/usr/bin/wall
+/usr/bin/chage
+/usr/bin/newuidmap
+/usr/bin/chfn
+/usr/bin/traceroute
+/usr/bin/gpasswd
+/usr/bin/newgidmap
+/usr/bin/umount
+- World-writable (cantidad, sin /proc /sys /tmp)
+0
+- GRUB
+-rw-r--r-- 1 root root 406 Dec  5 04:11 /boot/grub/grub.cfg
+0
+- Servicio monitor: permisos
+drwxr-xr-x 2 root    root    4096 Dec  6 21:53 /etc/monitor
+-rw-r--r-- 1 root    root     147 Dec  6 21:53 /etc/monitor/config.json
+-rwxr-xr-x 1 root    root    2049 Dec  6 21:53 /usr/local/lib/monitor/monitor.py
+drwxr-x--- 2 monitor monitor 4096 Dec  6 21:53 /var/lib/monitor
+- Monitor: usuario y sandbox
+monitor:x:999:998::/var/lib/monitor:/usr/sbin/nologin
+PrivateTmp=no
+ProtectSystem=no
+NoNewPrivileges=no
+- Componentes
+acl-2.4.0.tar.xz
+arranque-evidencia.txt
+attr-2.6.0.tar.gz
+autoconf-2.73.tar.xz
+automake-1.18.1.tar.xz
+OpenSSH_10.5p1, OpenSSL 4.0.1 9 Jun 2026
+- Servicios activos
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  dbus.service                loaded active running D-Bus System Message Bus
+  getty@tty1.service          loaded active running Getty on tty1
+  monitor.service             loaded active running Monitor de hachiOS (CPU, memoria, disco y servicios)
+  sshd.service                loaded active running OpenSSH Daemon
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Management
+  systemd-nsresourced.service loaded active running Namespace Resource Manager
+  systemd-oomd.service        loaded active running Userspace Out-Of-Memory (OOM) Killer
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-timesyncd.service   loaded active running Network Time Synchronization
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  systemd-userdbd.service     loaded active running User Database Manager
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+13 loaded units listed.
