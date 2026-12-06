@@ -1,0 +1,8 @@
+1. Software y herramientas base de LFS
+Propósito: Construir el sistema base.
+Origen: Linux From Scratch (edición systemd), capítulos 5 a 10.
+Detalle:
+-Cadena de herramientas cruzada y herramientas temporales (capítulos 5 a 7).
+-Sistema base (capítulo 8): Glibc 2.44, GCC 16.2.0, Binutils 2.47, Bash 5.3, Coreutils 9.11, Python 3.14.7, OpenSSL 4.0.1, systemd 261.2, entre otros.
+Kernel Linux 7.1.8 y gestor de arranque GRUB 2.14 (capítulo 10).
+
