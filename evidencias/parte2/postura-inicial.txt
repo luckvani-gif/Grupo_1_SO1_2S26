@@ -105,3 +105,17 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
         SUB    → The low-level unit activation state, values depend on unit type.
 
 13 loaded units listed.
+
+SSH efectivo (sshd -T)
+Port 22
+ListenAddress [::]:22
+ListenAddress 0.0.0.0:22
+LoginGraceTime 120
+MaxAuthTries 6
+MaxSessions 10
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication yes
+X11Forwarding no
+PermitEmptyPasswords no
