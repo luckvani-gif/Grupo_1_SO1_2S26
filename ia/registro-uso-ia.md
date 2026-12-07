@@ -51,3 +51,15 @@ Herramienta: Claude.
   4. Se eliminó del script la comprobación del locale es_PY, que marcaba fallo, por no ser un paquete del capítulo 8.
   5. Se ejecutó el script corregido dentro del chroot: todas las comprobaciones resultaron correctas.
 Modificaciones realizadas por el grupo: Corrección del script (tiempo límite por comando, uso de bzip2 --help y eliminación de la comprobación del locale), ejecución en el entorno chroot de LFS y registro de la evidencia en el repositorio.
+
+Fecha: 07/12/2026
+
+- Herramienta: Gemini.
+- Tarea: Definición de identidad de la distribución HachiOS, selección de controles del catálogo, diseño de controles propios y verificación manual del estado inicial.
+- Propósito: Estructurar la especificación técnica del perfil de monitoreo de HachiOS (sin endpoint HTTP, con historial en `/var/lib/monitor/estado.jsonl` y alertas en `journald`), seleccionar 6 controles aplicables del catálogo y crear 2 controles propios (`PROP-MON-01` y `PROP-MON-02`) documentados en fichas técnicas en formato Markdown.
+- Verificaciones realizadas:
+  1. Se contrastaron los hallazgos reales de `Controles-del-catalogo.md` (`CAT-SSH-01`, `CAT-SSH-02`, `CAT-RED-01`, `CAT-IDN-01`, `CAT-SRV-01` y `CAT-LOG-01`) con el perfil operativo de HachiOS para determinar el baseline inicial (2 `PASS` y 4 `FAIL`).
+  2. Se verificó manualmente el estado de `PROP-MON-01` mediante `systemctl show` y `ps`, confirmando que `monitor.service` corre activo bajo el usuario `monitor` (UID `999`), pero sin directivas de aislamiento (`NoNewPrivileges=no`, `ProtectSystem=no`, `ProtectHome=no`), arrojando estado `WARN`.
+  3. Se verificó manualmente el estado de `PROP-MON-02` sobre `/var/lib/monitor/estado.jsonl` (modo `644`, 943 registros JSONL válidos) y `/var/lib/monitor` (modo `750`), comprobando que la escritura externa está bloqueada pero la lectura para usuarios fuera del grupo del servicio requiere ajustar permisos de travesía (`WARN`).
+
+Modificaciones realizadas por el grupo: Redacción y actualización del documento de fichas técnicas (`fichas-auditoria-lfs-monitor.md`) con los 8 controles (`CAT-*` y `PROP-MON-*`), y ejecución de comprobaciones manuales de diagnóstico sobre `monitor.service` y `/var/lib/monitor/estado.jsonl`.

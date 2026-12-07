@@ -1,16 +1,19 @@
 - Control: CAT-IDN-01
 Condición a verificar: Solo root tiene UID 0
+
 Verificación:
 Tras crear un usuario intruso con ID=0 y correr `awk -F: '$3==0 {print $1}' /etc/passwd` tenemos de salida:
 root
 intruso 
 
 Estado Actual: <span style="color: #ff0000;">FAIL</span>  - Se puede crear un acceso root oculto.
+
 Observación: Se da el mensaje de warning 'intruso's uid 0 outside of the UID_MIN 1000 and UID_MAX 60000 range.' pero aún así se crea el usuario
 
 - Control: CAT-IDN-02
 Condición a verificar: Ninguna cuenta con capacidad de login tiene contraseña
 vacía.
+
 Verificación: Tras crear un usuario prueba con contraseña vacía el comando `awk -F: '$2=="" {print $1}' /etc/shadow` da como salida: prueba
 
 Estado Actual: <span style="color: #ff0000;">FAIL</span>  - se puede crear una cuenta con capacidad de login con el campo de contraseña vacío
@@ -18,14 +21,18 @@ Estado Actual: <span style="color: #ff0000;">FAIL</span>  - se puede crear una c
 
 - Control: CAT-SSH-01
 Condición a verificar: La configuración efectiva de SSH impide login directo de root.
+
 Verificación: El comando `sshd -T | grep -i '^permitrootlogin`
 retorna `PermitRootLogin no`
-Además, al intentar iniciar sesión directamente al root por ssh no ingresa a pesar de poner las credenciales correctas
+Además, al intentar iniciar sesión directamente al root por ssh no ingresa a pesar de poner las credenciales correctas.
+
 Estado Actual:  <span style="color: #15ff00;">PASS</span> - La configuración efectiva de SSH no permite el login directo de root.
+
 Observación: Esta vulnerabilidad ya fue tratada al momento de instalar herramienta OpenSSH por recomendación del libro BLFS.
 
 - Control: CAT-PER-01
 Condición a verificar: passwd, group, shadow y gshadow tienen propietario, grupo y permisos acordes.
+
 Verificación: El comando `stat -c '%n %U:%G %a' /etc/passwd /etc/group /etc/shadow /etc/gshadow` retorna: 
 /etc/passwd root:root 644
 /etc/group root:root 644
@@ -33,10 +40,12 @@ Verificación: El comando `stat -c '%n %U:%G %a' /etc/passwd /etc/group /etc/sha
 /etc/gshadow root:root 400
 
 Estado Actual: <span style="color: #15ff00;">PASS</span> - passwd, group, shadow y gshadow tienen dueño root y permisos acordes. 
+
 Observación: Solo el usuario root puede cambiar los permisos de de estos archivos
 
 - Control: CAT-IDN-03
 Condición a verificar: Cuentas de sistema/servicio no tienen shell de login ni contraseña utilizable.
+
 Verificación: Ejecutamos el algoritmo en hash:
 while IFS=: read -r u x uid gid c h shell; do
   [ "$uid" -ge 1 ] && [ "$uid" -lt 1000 ] || continue
@@ -63,17 +72,20 @@ Estado Actual: <span style="color: #15ff00;">PASS</span> - ninguna cuenta tiene 
 
 - Control: CAT-IDN-04
 Condición a verificar: Solo usuarios o grupos autorizados pueden obtener privilegios de root.
+
 Verificación: `stat -c '%n %U:%G %a' /usr/bin/su` retorna:
 /usr/bin/su root:root 4755
 `getent group wheel` retorna:
 wheel:x:97:
 
 Estado Actual:  <span style="color: #ff0000;">FAIL</span> - una cuenta local comprometida puede intentar autenticarse como root con `su` (fuerza bruta o contraseña filtrada).
+
 Observación: `su` es del grupo `root` y tiene permiso de ejecución para "otros", por lo que cualquier usuario local puede invocarlo. El grupo `wheel` no está asociado a `su` y no tiene miembros autorizados.
 
 
 - Control: CAT-SSH-02
 Condición a verificar: SSH usa mecanismos autorizados y rechaza contraseñas vacías; si se exige clave pública, se valida la configuración efectiva.
+
 Verificación: El comando `sshd -T | grep -Ei '^(permitemptypasswords|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication|hostbasedauthentication) '` retorna:
 HostbasedAuthentication no
 PubkeyAuthentication yes
@@ -82,10 +94,12 @@ KbdInteractiveAuthentication yes
 PermitEmptyPasswords no
 
 Estado Actual:  <span style="color: #ff0000;">FAIL</span> - `PasswordAuthentication yes`, aceptar contraseñas, el único servicio expuesto del sistema queda sujeto a ataques de fuerza bruta y a credenciales filtradas.
+
 Observación: `KbdInteractiveAuthentication yes` Implica que el servidor ofrece un segundo método de autenticación interactiva por teclado, además de la contraseña. Si ese método tiene algo detrás, puede ser otra vía para entrar con contraseña.
 
 - Control: CAT-RED-01
 Condición a verificar: Puertos en escucha coinciden con servicios autorizados y se asocian a procesos conocidos.
+
 Verificación: ss -tlnpH
 ss -ulnpH
 LISTEN    0         0                 0.0.0.0:22           0.0.0.0:*     users:(("sshd",pid=233,fd=6))
@@ -107,6 +121,7 @@ Estado Actual:  <span style="color: #ff0000;">FAIL</span> - exposición innecesa
 
 - Control: CAT-RED-02
 Condición a verificar: Parámetros de forwarding, redirects, source routing, rp_filter y SYN cookies son acordes al perfil y persistentes.
+
 Verificación:
  `sysctl net.ipv4.ip_forward net.ipv4.conf.all.accept_redirects net.ipv4.conf.all.send_redirects net.ipv4.conf.all.accept_source_route net.ipv4.conf.all.rp_filter net.ipv4.tcp_syncookies`
   `sysctl -a 2>/dev/null | grep -E '^net\.ipv4\.conf\.[^.]+\.(accept_redirects|send_redirects|accept_source_route|rp_filter) '`
@@ -127,6 +142,7 @@ Observación: Observación: No hay ningún parámetro definido en /etc/sysctl.d/
 
 - Control: CAT-PER-02
 Condición a verificar: No hay archivos/directorios world-writable injustificados; /tmp y /var/tmp tienen sticky bit cuando corresponda.
+
 Verificación: `find / -xdev -type d -perm -0002 ! -perm -1000 2>/dev/null` (Sin Salida)
 `find / -xdev -type f -perm -0002 2>/dev/null` (Sin Salida)
 `stat -c '%n %a' /tmp /var/tmp`
@@ -134,6 +150,7 @@ Verificación: `find / -xdev -type d -perm -0002 ! -perm -1000 2>/dev/null` (Sin
 /var/tmp 1777
 
 Estado Actual: <span style="color: #15ff00;">PASS</span> - /tmp y /var/tmp tienen modo 1777 (escritura para todos, con sticky bit). Eso significa que no hay directorios escribibles por todos sin sticky ni archivos regulares escribibles por todos en la partición raíz.
+
 Observación: El sistema no tiene directorios ni archivos con escritura global injustificados, por lo que no hay hallazgo y no se aplica hardening. El estado inicial ya cumple.
 
 - Control: CAT-PER-03
@@ -158,10 +175,12 @@ Verificación:  `find / -xdev -type f \( -perm -4000 -o -perm -2000 \) -exec sta
 /usr/libexec/ssh-keysign root:root 4711
 
 Estado Actual:  <span style="color: #ff0000;">FAIL</span> - Demasiados binarios innecesarios,  cada binario SUID es un posible camino de escalada si tiene una vulnerabilidad; conviene tener solo los necesarios. 
+
 Observación: Una lista razonable de binarios autorizados podría ser  `su`, `passwd`, `dbus-daemon-launch-helper`, `ping`, `ping6`.
 
 - Control: CAT-ARR-01
 Condición a verificar: GRUB limita cambios no autorizados y su configuración está protegida.
+
 Verificación:
  `grep -nE '^\s*(set superusers|password_pbkdf2|password )' /boot/grub/grub.cfg`
 Sin coincidencias.
@@ -175,6 +194,7 @@ Estado Actual:  <span style="color: #ff0000;">FAIL</span> - GRUB no define ning�
   
 - Control: CAT-KRN-01
 Condición a verificar: Protecciones seleccionadas (ASLR, punteros, dmesg, enlaces, volcados) están activas y persistentes según el perfil.
+
 Verificación:
  `sysctl kernel.randomize_va_space kernel.kptr_restrict kernel.dmesg_restrict fs.protected_symlinks fs.protected_hardlinks fs.suid_dumpable`
   `grep -rHE 'randomize_va_space|kptr_restrict|dmesg_restrict|protected_symlinks|protected_hardlinks|suid_dumpable' /etc/sysctl.d /run/sysctl.d /usr/local/lib/sysctl.d /usr/lib/sysctl.d /etc/sysctl.conf`
@@ -194,6 +214,7 @@ Un usuario sin privilegios puede leer `dmesg` y las direcciones del kernel, lo q
 
 - Control: CAT-SRV-01
 Condición a verificar: Unidades activas/habilitadas coinciden con los servicios necesarios.
+
 Verificación:
 `systemctl get-default`
 `systemctl list-units --type=service --state=running --no-legend --no-pager`
@@ -253,6 +274,7 @@ Observación:
 
 - Control: CAT-LOG-01
 Condición a verificar: Los eventos de journald persisten entre reinicios y puede consultarse un arranque anterior.
+
 Verificación:
  `ls -ld /var/log/journal /run/log/journal`
  `journalctl --list-boots --no-pager`
@@ -304,6 +326,7 @@ Estado Actual: <span style="color: #ff0000;">FAIL</span> - No hay herramienta de
 
 - Control: CAT-LOG-02
 Condición a verificar: Intentos de autenticación exitosos/fallidos quedan registrados con información suficiente.
+
 Verificación:
 sshd -T | grep -i loglevel
 LogLevel INFO
@@ -330,6 +353,7 @@ El journal es persistente (existe /var/log/journal y conserva 5 arranques), por 
 
 - Control: CAT-LOG-03
 Condición a verificar: Cambios en archivos críticos generan eventos mediante auditd u otro mecanismo justificado.
+
 Verificación:
 command -v auditctl auditd; echo "auditctl/auditd: $?"
 auditctl/auditd: 1
@@ -345,6 +369,7 @@ Estado Actual: <span style="color: #ff0000;">FAIL</span> - No hay mecanismo de a
 
 - Control: CAT-ACT-01
 Condición a verificar: Versiones de kernel y componentes expuestos se contrastan con avisos de seguridad de LFS/BLFS.
+
 Verificación:
 uname -r
 7.1.8
