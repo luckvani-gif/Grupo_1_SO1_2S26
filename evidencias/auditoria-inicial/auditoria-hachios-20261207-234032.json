@@ -1,0 +1,69 @@
+{
+  "sistema": "HachiOS",
+  "hostname": "hachios",
+  "timestamp": "2026-12-07 23:40:32 UTC",
+  "resumen": {
+    "PASS": 3,
+    "WARN": 2,
+    "FAIL": 3,
+    "TOTAL": 8
+  },
+  "resultados": [
+    {
+      "id": "CAT-SSH-01",
+      "nombre": "Bloqueo de login directo de root por SSH",
+      "estado": "PASS",
+      "evidencia": "sshd -T -> permitrootlogin = no",
+      "detalle": "El inicio de sesión directo de root por SSH está deshabilitado."
+    },
+    {
+      "id": "CAT-SSH-02",
+      "nombre": "Autenticación SSH basada exclusivamente en clave pública",
+      "estado": "FAIL",
+      "evidencia": "PubkeyAuthentication=yes, PasswordAuthentication=yes, KbdInteractiveAuthentication=yes, PermitEmptyPasswords=no, HostbasedAuthentication=no",
+      "detalle": "PasswordAuthentication está habilitado ('yes'), exponiendo SSH a fuerza bruta."
+    },
+    {
+      "id": "CAT-RED-01",
+      "nombre": "Puertos en escucha limitados a servicios autorizados",
+      "estado": "FAIL",
+      "evidencia": "tcp/5355 (0.0.0.0:5355) -> users:((\"systemd-resolve\",pid=155,fd=14)); tcp/22 (0.0.0.0:22) -> users:((\"sshd\",pid=235,fd=6)); tcp/53 (127.0.0.54:53) -> users:((\"systemd-resolve\",pid=155,fd=25)); tcp/53 (127.0.0.53:53) -> users:((\"systemd-resolve\",pid=155,fd=23)); tcp/5355 (*:5355) -> users:((\"systemd-resolve\",pid=155,fd=16)); tcp/22 (*:22) -> users:((\"sshd\",pid=235,fd=7)); udp/5353 (0.0.0.0:5353) -> users:((\"systemd-resolve\",pid=155,fd=17)); udp/5355 (0.0.0.0:5355) -> users:((\"systemd-resolve\",pid=155,fd=13)); udp/53 (127.0.0.54:53) -> users:((\"systemd-resolve\",pid=155,fd=24)); udp/53 (127.0.0.53:53) -> users:((\"systemd-resolve\",pid=155,fd=22)); udp/5353 (*:5353) -> users:((\"systemd-resolve\",pid=155,fd=18)); udp/5355 (*:5355) -> users:((\"systemd-resolve\",pid=155,fd=15)); udp/546 ([fe80::a00:27ff:febf:ff6f]:546) -> users:((\"systemd-network\",pid=195,fd=27))",
+      "detalle": "Puertos no autorizados expuestos: tcp/5355 (0.0.0.0:5355) -> users:((\"systemd-resolve\",pid=155,fd=14)), tcp/5355 (*:5355) -> users:((\"systemd-resolve\",pid=155,fd=16)), udp/5353 (0.0.0.0:5353) -> users:((\"systemd-resolve\",pid=155,fd=17)), udp/5355 (0.0.0.0:5355) -> users:((\"systemd-resolve\",pid=155,fd=13)), udp/5353 (*:5353) -> users:((\"systemd-resolve\",pid=155,fd=18)), udp/5355 (*:5355) -> users:((\"systemd-resolve\",pid=155,fd=15))"
+    },
+    {
+      "id": "CAT-IDN-01",
+      "nombre": "Unicidad de cuenta con privilegios UID 0 (solo root)",
+      "estado": "PASS",
+      "evidencia": "Cuentas con UID 0 en /etc/passwd: root",
+      "detalle": "Únicamente la cuenta 'root' posee UID 0."
+    },
+    {
+      "id": "CAT-SRV-01",
+      "nombre": "Minimización de servicios activos y habilitados",
+      "estado": "FAIL",
+      "evidencia": "Activos (13): dbus.service, getty@tty1.service, monitor.service, sshd.service, systemd-journald.service, systemd-logind.service, systemd-networkd.service, systemd-nsresourced.service, systemd-oomd.service, systemd-resolved.service, systemd-timesyncd.service, systemd-udevd.service, systemd-userdbd.service | Unidades innecesarias detectadas: machines.target, remote-fs.target, systemd-confext.service, systemd-factory-reset.socket, systemd-sysext.service, systemd-sysext.socket, systemd-userdb-load-credentials.service",
+      "detalle": "Existen unidades habilitadas/activas sin justificación para HachiOS: machines.target, remote-fs.target, systemd-confext.service, systemd-factory-reset.socket, systemd-sysext.service, systemd-sysext.socket, systemd-userdb-load-credentials.service."
+    },
+    {
+      "id": "CAT-LOG-01",
+      "nombre": "Persistencia de registros en systemd-journald",
+      "estado": "PASS",
+      "evidencia": "/var/log/journal existe=True, arranques_registrados=7, consulta_arranque_anterior=OK",
+      "detalle": "Journal persistente operativo con 7 arranques registrados."
+    },
+    {
+      "id": "PROP-MON-01",
+      "nombre": "Ejecución sin privilegios y aislamiento de monitor.service",
+      "estado": "WARN",
+      "evidencia": "active=active, enabled=enabled, User=monitor, MainPID=1499, NoNewPrivileges=no, ProtectSystem=no, ProtectHome=no, script(uid=0 modo=0o755)",
+      "detalle": "monitor.service corre como usuario no privilegiado ('monitor'), pero carece de directivas de aislamiento en systemd (o no está habilitado)."
+    },
+    {
+      "id": "PROP-MON-02",
+      "nombre": "Integridad y control de acceso de solo lectura del historial de métricas",
+      "estado": "WARN",
+      "evidencia": "archivo=/var/lib/monitor/estado.jsonl (uid=999, gid=998, modo=0o644, lineas=1132, formato_jsonl=OK), dir=/var/lib/monitor (modo=0o750), usuario='admin' (uid=1000): lectura=DENEGADA, escritura=BLOQUEADA",
+      "detalle": "La escritura está bloqueada, pero el usuario lector 'admin' no puede leer el archivo debido a los permisos del directorio contenedor (0o750)."
+    }
+  ]
+}
