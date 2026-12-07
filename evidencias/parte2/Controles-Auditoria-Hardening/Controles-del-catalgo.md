@@ -123,7 +123,7 @@ Estado actual:  <span style="color: #ff0000;">FAIL</span> -
   | `net.ipv4.tcp_syncookies` | 1 | - | - | 1 |
 El riesgo es que sin validación estricta del origen ni rechazo de redirecciones, se facilita el desvío de tráfico y la falsificación de direcciones.
 
-Observación: No hay ningún parámetro definido en `/etc/sysctl.d/` ni en `sysctl.conf`: el grupo no estableció configuración persistente. Los valores correctos son los por defecto del kernel.
+Observación: Observación: No hay ningún parámetro definido en /etc/sysctl.d/ ni en sysctl.conf: el grupo no estableció configuración persistente. Los valores actuales son los por defecto del kernel y de systemd, que no cumplen el perfil.
 
 - Control: CAT-PER-02
 Condición a verificar: No hay archivos/directorios world-writable injustificados; /tmp y /var/tmp tienen sticky bit cuando corresponda.
@@ -259,6 +259,7 @@ Verificación:
  `journalctl --disk-usage`
  `systemd-analyze cat-config systemd/journald.conf | grep -i Storage`
  `journalctl -b -1 -n 3 --no-pager`
+
 Estado Actual: <span style="color: #15ff00;">PASS</span> -
   - `/var/log/journal` existe (grupo `systemd-journal`).
   - `--list-boots` lista 5 arranques; el journal ocupa 47 MB.
@@ -280,27 +281,84 @@ Estado Actual:   <span style="color: #ff0000;">FAIL</span> - Cualquier cuenta lo
 - Control: CAT-RED-03
 Condición a verificar: Firewall activo y persistente con política restrictiva; solo permite servicios autorizados y se prueba desde otro equipo.
 Verificación:
+command -v nft iptables ip6tables
+Sin salida
+systemctl status nftables
+Unit nftables.service could not be found.
+grep -E "^CONFIG_(NETFILTER|NF_TABLES|NFT_CT|IP_NF_IPTABLES)=" /boot/config-7.1.8
+CONFIG_NETFILTER=y
+CONFIG_NF_TABLES=y
+CONFIG_NFT_CT=y
+CONFIG_IP_NF_IPTABLES=y
+
+Prueba desde otro equipo de la red (192.168.0.14):
+Test-NetConnection 192.168.0.17 -Port 5355
+ComputerName     : 192.168.0.17
+RemotePort       : 5355
+InterfaceAlias   : Wi-Fi
+SourceAddress    : 192.168.0.14
+TcpTestSucceeded : True
 
 
-Estado Actual:
+Estado Actual: <span style="color: #ff0000;">FAIL</span> - No hay herramienta de firewall instalada (nft, iptables ni ip6tables), no hay reglas cargadas y no existe el servicio nftables, por lo que no hay firewall activo ni persistente. El kernel tiene netfilter y nf_tables compilados (=y), pero sin herramienta ni política. Desde otro equipo de la red (192.168.0.14), el puerto 5355/tcp, que no forma parte del propósito del sistema, es alcanzable (TcpTestSucceeded: True).
 
 - Control: CAT-LOG-02
 Condición a verificar: Intentos de autenticación exitosos/fallidos quedan registrados con información suficiente.
 Verificación:
-
-Estado Actual: 
-Observación:
+sshd -T | grep -i loglevel
+LogLevel INFO
+journalctl -u sshd --no-pager | grep -E "Accepted|Failed password|Invalid user" | tail -n 8
+Dec 07 03:02:56 hachios sshd-session[42569]: Accepted password for admin from 192.168.0.14 port 64344 ssh2
+Dec 07 03:44:07 hachios sshd-session[42819]: Accepted password for admin from 192.168.0.14 port 58662 ssh2
+Dec 07 04:15:10 hachios sshd-session[42977]: Accepted password for admin from 192.168.0.14 port 63167 ssh2
+Dec 07 06:05:51 hachios sshd-session[43502]: Accepted password for admin from 192.168.0.14 port 55136 ssh2
+Dec 07 06:07:31 hachios sshd-session[43515]: Invalid user usuariofalso from 192.168.0.14 port 65153
+Dec 07 06:07:37 hachios sshd-session[43515]: Failed password for invalid user usuariofalso from 192.168.0.14 port 65153 ssh2
+Dec 07 06:07:49 hachios sshd-session[43515]: Failed password for invalid user usuariofalso from 192.168.0.14 port 65153 ssh2
+Dec 07 06:08:15 hachios sshd-session[43515]: Failed password for invalid user usuariofalso from 192.168.0.14 port 65153 ssh2
+ls -ld /var/log/journal; journalctl --list-boots | head
+drwxr-sr-x+ 3 root systemd-journal 4096 Dec  5 00:28 /var/log/journal
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -4 b283571b1d7a405ab6a8f7b5810a90f4 Sat 2026-12-05 00:28:46 UTC Sat 2026-12-05 01:01:10 UTC
+ -3 f27c0f69bb9c45edb0c9a3db60570813 Sat 2026-12-05 01:13:30 UTC Sat 2026-12-05 01:48:07 UTC
+ -2 00cfdb209e504a74936854bc3d766e26 Sat 2026-12-05 02:38:54 UTC Sat 2026-12-05 04:40:47 UTC
+ -1 20e29c48f9ac4ef38ba44e315d3f505e Sat 2026-12-05 06:43:57 UTC Sat 2026-12-05 05:26:14 UTC
+  0 2193b5beba774d16935ad1b4f4838d1e Sat 2026-12-05 08:15:21 UTC Mon 2026-12-07 06:45:03 UTC
+  
+Estado Actual: <span style="color: #15ff00;">PASS</span> - sshd tiene LogLevel INFO y el journal de systemd registra tanto los accesos exitosos como los fallidos. Cada evento incluye resultado (Accepted, Failed password, Invalid user), usuario, IP de origen (192.168.0.14), puerto, método (password) y hora. Se verificó con accesos reales del usuario admin y con intentos fallidos provocados con un usuario inexistente (usuariofalso).
+El journal es persistente (existe /var/log/journal y conserva 5 arranques), por lo que los eventos de autenticación sobreviven a los reinicios.
 
 - Control: CAT-LOG-03
 Condición a verificar: Cambios en archivos críticos generan eventos mediante auditd u otro mecanismo justificado.
 Verificación:
+command -v auditctl auditd; echo "auditctl/auditd: $?"
+auditctl/auditd: 1
+systemctl is-active auditd
+inactive
+grep -E "^CONFIG_(AUDIT|AUDITSYSCALL)=" /boot/config-7.1.8
+CONFIG_AUDIT=y
+CONFIG_AUDITSYSCALL=y
+ls -ld /var/log/audit
+ls: cannot access '/var/log/audit': No such file or directory
 
-Estado Actual: 
-Observación:
+Estado Actual: <span style="color: #ff0000;">FAIL</span> - No hay mecanismo de auditoría activo: auditctl y auditd no están instalados, el servicio auditd está inactivo y no existe /var/log/audit. El kernel sí tiene soporte de auditoría (CONFIG_AUDIT y CONFIG_AUDITSYSCALL en y), pero sin daemon ni reglas, por lo que los cambios en archivos críticos (/etc/passwd, /etc/shadow, /etc/ssh/sshd_config) no generan eventos.
 
 - Control: CAT-ACT-01
 Condición a verificar: Versiones de kernel y componentes expuestos se contrastan con avisos de seguridad de LFS/BLFS.
 Verificación:
+uname -r
+7.1.8
+ssh -V
+OpenSSH_10.5p1, OpenSSL 4.0.1 9 Jun 2026
+openssl version
+OpenSSL 4.0.1 9 Jun 2026 (Library: OpenSSL 4.0.1 9 Jun 2026)
+systemctl --version
+systemd 261 (261.2)
 
-Estado Actual: 
-Observación:
+Contraste con los avisos de LFS/BLFS 13.1 (https://www.linuxfromscratch.org/lfs/advisories/), consultados el 07/12/2026 y buscando por linux, openssh, openssl y systemd.
+
+Estado Actual: <span style="color: #ff0000;">FAIL</span> - Hay 1 aviso crítico pendiente: kernel 7.1.8, sa-13.1-102 (2026-11-08, Crítico, CVE-2026-98432), use-after-free en TCP IPv4 explotable en remoto. Corregido en 7.2.10 y 7.3; la 7.1.8 no figura entre las versiones corregidas.
+Avisos no críticos pendientes (no cambian el estado):
+- OpenSSH 10.5p1: sa-13.1-057 (2026-10-07, Medio), corregido en 10.6p1.
+- OpenSSL 4.0.1: sa-13.1-021 (2026-09-14, Medio, 4.0.2) y 4.0.3 (CVE-2026-84782, Alta).
+systemd 261.2: sin avisos aplicables (el último, sa-13.0-008, se corrigió en 259.5).
