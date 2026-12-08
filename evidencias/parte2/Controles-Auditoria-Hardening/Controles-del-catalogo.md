@@ -10,6 +10,8 @@ Estado Actual: <span style="color: #ff0000;">FAIL</span>  - Se puede crear un ac
 
 Observación: Se da el mensaje de warning 'intruso's uid 0 outside of the UID_MIN 1000 and UID_MAX 60000 range.' pero aún así se crea el usuario
 
+Aclaración (08/12/2026): el FAIL corresponde a una prueba controlada, en la que se creó a propósito el usuario `intruso` con UID 0 para comprobar que el comando lo detecta. En el estado real del sistema, sin la cuenta de prueba, solo `root` tiene UID 0, y la auditoría automática de la herramienta (v1.0) lo confirma con PASS (`evidencias/auditoria-inicial/`). La cuenta `intruso` se elimina al terminar la prueba.
+
 - Control: CAT-IDN-02
 Condición a verificar: Ninguna cuenta con capacidad de login tiene contraseña
 vacía.
