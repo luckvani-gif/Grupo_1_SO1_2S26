@@ -1,0 +1,8 @@
+nftables v1.1.7 (Commodore Bullmoose #8)
+GNU Wget 1.25.0 built on linux-gnu.
+sysstat version 12.7.9
+Sudo version 1.9.17p2
+htop 3.5.3-3.5.3
+Fluxbox 1.3.7 : (c) 2001-2015 Fluxbox Team
+X.Org X Server 1.21.1.24
+X Protocol Version 11, Revision 0

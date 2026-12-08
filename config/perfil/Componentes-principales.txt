@@ -1,0 +1,62 @@
+# Componentes principales — HachiOS
+# Perfil: Sistema mínimo de monitoreo (CPU, memoria, disco y estado de servicios),
+# historial en /var/lib/monitor/estado.jsonl, alertas en journald, gestión por SSH
+# y entorno gráfico ligero opcional (Xorg + Fluxbox).
+
+[Núcleo base LFS / systemd]
+- Linux Kernel (7.1.8 en entorno de pruebas): Núcleo del sistema operativo.
+  * Propósito: Gestión de hardware, procesos, sistema de archivos, red (netfilter/nf_tables) y telemetría base.
+  * Origen: Base LFS / kernel.org.
+  * Detalles: Verificar periódicamente avisos de seguridad y mantener coherencia con los controles de red y monitoreo.
+- systemd (incl. journald, networkd, resolved, udevd): Init y gestor de servicios/registros.
+  * Propósito: Administrar unidades como monitor.service, recolectar alertas/logs y gestionar red y dispositivos.
+  * Origen: Base LFS (systemd).
+  * Detalles: Las alertas del monitor se registran en journald; revisar exposición de sockets/puertos en auditorías de red.
+- Python 3: Entorno de ejecución para la lógica de monitoreo.
+  * Propósito: Ejecutar monitor.py para medir CPU, memoria, disco y estado de servicios y escribir el historial JSONL.
+  * Origen: Base LFS / Python upstream.
+  * Detalles: Escribe métricas en /var/lib/monitor/estado.jsonl ejecutándose bajo el usuario monitor.
+- Shadow / Coreutils / Util-linux / Procps-ng: Utilidades fundamentales del sistema.
+  * Propósito: Gestión de cuentas/grupos, permisos, sistemas de archivos e inspección básica de procesos y memoria.
+  * Origen: Base LFS.
+  * Detalles: Provee herramientas base como top, ps, free, df y administración de usuarios/grupos.
+
+[Bibliotecas de soporte — BLFS]
+- popt: Biblioteca de análisis de argumentos de línea de comandos.
+  * Propósito: Proveer parsing de opciones CLI requerido como dependencia por herramientas administrativas (como logrotate).
+  * Origen: BLFS (General Libraries - Popt).
+  * Detalles: Instalado bajo /usr (libpopt); dependencia clave previa a compilar logrotate.
+
+[Herramientas de sistema y monitoreo — BLFS / SLFS]
+- wget (1.25.0): Descarga no interactiva de archivos por HTTP, HTTPS y FTP.
+  * Propósito: Obtener códigos fuente (.tar.*) y recursos directamente desde terminal en HachiOS.
+  * Origen: BLFS (Basic Networking - Wget).
+  * Detalles: Compilado con --prefix=/usr --sysconfdir=/etc y soporte SSL/TLS (OpenSSL).
+- sysstat (12.7.9): Recolección de métricas de rendimiento e I/O del sistema.
+  * Propósito: Contrastar y diagnosticar uso de CPU, carga e I/O de disco mediante sar, iostat, mpstat, pidstat y sadf.
+  * Origen: BLFS (General Utilities - Sysstat).
+  * Detalles: Instalado con --prefix=/usr; complementa las mediciones de monitor.py para diagnóstico detallado.
+- sudo: Ejecución delegada de comandos con privilegios elevados.
+  * Propósito: Permitir tareas administrativas controladas sin usar root directamente ni abrir accesos innecesarios.
+  * Origen: BLFS (Security - Sudo).
+  * Detalles: Instalado con --prefix=/usr y configurado mediante /etc/sudoers (visudo), cuidando permisos setuid (4755, root:root).
+- htop: Monitor interactivo de procesos y recursos en terminal.
+  * Propósito: Inspeccionar procesos, hilos y consumo en tiempo real por SSH o consola sin entorno gráfico.
+  * Origen: SLFS (Supplemental Linux From Scratch).
+  * Detalles: Se instalará con --prefix=/usr sobre la base LFS/BLFS; complemento visual en CLI a ps y top.
+- nftables y sus dependencias: Framework de filtrado de paquetes y cortafuegos de red.
+  * Propósito: Controlar tráfico entrante y saliente sobre netfilter/nf_tables según la política del perfil.
+  * Origen: https://wiki.nftables.org.
+  * Detalles: Se instalará con --prefix=/usr; se apoya en soporte nf_tables del kernel (sin aplicar reglas hasta la fase de hardening).
+
+[Entorno gráfico ligero — X Window System (BLFS)]
+- Xorg (X Window System): Servidor gráfico y subsistema X11.
+  * Estado: Pendiente de instalación.
+  * Propósito: Habilitar interfaz gráfica local mínima sobre el framebuffer/GPU sin depender de entornos pesados.
+  * Origen: BLFS (X Window System Environment - Xorg).
+  * Detalles: Prefijo /usr (configuración en /etc/X11); usar sin escucha TCP remota (-nolisten tcp) y preferiblemente iniciado bajo demanda.
+- Fluxbox: Gestor de ventanas minimalista.
+  * Estado: Pendiente de instalación.
+  * Propósito: Gestionar ventanas, menús y terminales en sesiones gráficas livianas con bajo consumo de RAM.
+  * Origen: BLFS (Window Managers - Fluxbox).
+  * Detalles: Instalado bajo /usr; ideal para consolas de diagnóstico o visualización rápida sin sobrecargar la VM.
