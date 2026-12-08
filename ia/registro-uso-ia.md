@@ -63,3 +63,16 @@ Fecha: 07/12/2026
   3. Se verificó manualmente el estado de `PROP-MON-02` sobre `/var/lib/monitor/estado.jsonl` (modo `644`, 943 registros JSONL válidos) y `/var/lib/monitor` (modo `750`), comprobando que la escritura externa está bloqueada pero la lectura para usuarios fuera del grupo del servicio requiere ajustar permisos de travesía (`WARN`).
 
 Modificaciones realizadas por el grupo: Redacción y actualización del documento de fichas técnicas (`fichas-auditoria-lfs-monitor.md`) con los 8 controles (`CAT-*` y `PROP-MON-*`), y ejecución de comprobaciones manuales de diagnóstico sobre `monitor.service` y `/var/lib/monitor/estado.jsonl`.
+
+Fecha: 07/12/2026
+
+- Herramienta: Claude.
+- Tarea: Herramienta de auditoría de hachiOS (`auditoria/hachios_audit.py`) y análisis de hardening.
+- Propósito: Contar con una herramienta que automatice los 8 controles seleccionados (`CAT-SSH-01`, `CAT-SSH-02`, `CAT-RED-01`, `CAT-IDN-01`, `CAT-SRV-01`, `CAT-LOG-01`, `PROP-MON-01` y `PROP-MON-02`) según las reglas PASS/WARN/FAIL de las fichas, y proponer medidas de hardening para cada hallazgo de la auditoría inicial.
+- Verificaciones realizadas:
+  1. Se revisó el script recibido: tenía dos errores de sintaxis (saltos de línea dentro de cadenas) y no contemplaba versiones de OpenSSH sin `kbdinteractiveauthentication`; se corrigieron.
+  2. Se probó la lógica de evaluación con casos simulados (16 casos, uno por cada regla de PASS/WARN/FAIL).
+  3. Se ejecutó en la VM como root: `python3 hachios_audit.py`. Resultado: PASS 3, WARN 2, FAIL 3; la evidencia está en `evidencias/auditoria-inicial/`.
+  4. Se contrastaron los resultados con las verificaciones manuales de `Controles-del-catalogo.md` y de las fichas.
+  5. Las medidas de hardening (`config/hardening/medidas-hardening.md`) se aplicarán en la VM por el grupo, tras un snapshot, y se volverá a auditar.
+- Modificaciones realizadas por el grupo: Instalación del script en la VM, corrección del usuario de servicio `monitor` y ejecución de la auditoría inicial.

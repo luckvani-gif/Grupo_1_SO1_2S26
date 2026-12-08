@@ -1,0 +1,41 @@
+[Unit]
+Description=Monitor de hachiOS (CPU, memoria, disco y servicios)
+After=multi-user.target
+
+[Service]
+Type=simple
+User=monitor
+Group=monitor
+ExecStart=/usr/bin/python3 -I /usr/local/lib/monitor/monitor.py /etc/monitor/config.json
+Restart=on-failure
+RestartSec=5
+
+# Datos: systemd crea /var/lib/monitor (dueño monitor). Los demás usuarios
+# pueden LEER el historial pero no escribirlo.
+StateDirectory=monitor
+StateDirectoryMode=0755
+UMask=0022
+
+# Aislamiento (lo que mira PROP-MON-01)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
