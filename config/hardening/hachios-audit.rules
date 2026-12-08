@@ -1,0 +1,10 @@
+# CAT-LOG-03: auditoria de cambios en archivos criticos
+# Destino en la VM: /etc/audit/rules.d/hachios.rules
+-w /etc/passwd -p wa -k identidad
+-w /etc/shadow -p wa -k identidad
+-w /etc/group -p wa -k identidad
+-w /etc/gshadow -p wa -k identidad
+-w /etc/ssh/sshd_config -p wa -k sshd
+-w /etc/systemd/system/ -p wa -k unidades
+-w /etc/sysctl.d/ -p wa -k sysctl
+-w /boot/grub/grub.cfg -p wa -k arranque

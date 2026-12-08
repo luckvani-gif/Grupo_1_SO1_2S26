@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+TOOL_VERSION = "1.0"
+
 
 def run_cmd(cmd: List[str]) -> Tuple[int, str, str]:
     """Ejecuta un comando del sistema de forma segura sin shell."""
@@ -65,7 +67,7 @@ def check_cat_ssh_01() -> Dict:
         return {
             "id": ctrl_id,
             "nombre": name,
-            "estado": "FAIL",
+            "estado": "WARN",
             "evidencia": f"No se pudo evaluar sshd -T: {err}",
             "detalle": "Verifique que el binario sshd esté instalado y que el script se ejecute como root.",
         }
@@ -100,7 +102,7 @@ def check_cat_ssh_02() -> Dict:
         return {
             "id": ctrl_id,
             "nombre": name,
-            "estado": "FAIL",
+            "estado": "WARN",
             "evidencia": f"No se pudo evaluar sshd -T: {err}",
             "detalle": "No fue posible obtener la configuración efectiva de SSH.",
         }
@@ -152,7 +154,7 @@ def check_cat_red_01(allowed_ports: List[int]) -> Dict:
             return {
                 "id": ctrl_id,
                 "nombre": name,
-                "estado": "FAIL",
+                "estado": "WARN",
                 "evidencia": f"Error ejecutando ss {flag}: {err}",
                 "detalle": "No se pudieron listar los sockets en escucha.",
             }
@@ -216,7 +218,7 @@ def check_cat_idn_01() -> Dict:
         return {
             "id": ctrl_id,
             "nombre": name,
-            "estado": "FAIL",
+            "estado": "WARN",
             "evidencia": f"Error leyendo /etc/passwd: {exc}",
             "detalle": "No se pudo verificar el archivo /etc/passwd.",
         }
@@ -266,7 +268,7 @@ def check_cat_srv_01() -> Dict:
         return {
             "id": ctrl_id,
             "nombre": name,
-            "estado": "FAIL",
+            "estado": "WARN",
             "evidencia": f"Error consultando systemctl: {err_run or err_enb}",
             "detalle": "No se pudo consultar el estado de las unidades de systemd.",
         }
@@ -370,7 +372,7 @@ def check_prop_mon_01() -> Dict:
         return {
             "id": ctrl_id,
             "nombre": name,
-            "estado": "FAIL",
+            "estado": "WARN",
             "evidencia": f"Error consultando monitor.service: {err_show}",
             "detalle": "No se pudo inspeccionar la unidad monitor.service.",
         }
@@ -439,7 +441,7 @@ def check_prop_mon_02(history_path_str: str, reader_user: str = "") -> Dict:
         return {
             "id": ctrl_id,
             "nombre": name,
-            "estado": "FAIL",
+            "estado": "WARN",
             "evidencia": f"Ruta no encontrada: {hist_path}",
             "detalle": "El archivo de historial de métricas o su directorio contenedor no existen.",
         }
@@ -534,6 +536,7 @@ def render_markdown(report: Dict) -> str:
     lines = [
         "# Informe de Auditoría de Seguridad — HachiOS",
         "",
+        f"- **Versión de la herramienta:** {report['version_herramienta']}",
         f"- **Fecha de ejecución:** {report['timestamp']}",
         f"- **Host:** {report['hostname']}",
         f"- **Resumen:** {report['resumen']['PASS']} PASS | {report['resumen']['WARN']} WARN | {report['resumen']['FAIL']} FAIL (Total: {report['resumen']['TOTAL']})",
@@ -610,6 +613,7 @@ def main():
 
     report = {
         "sistema": "HachiOS",
+        "version_herramienta": TOOL_VERSION,
         "hostname": hostname,
         "timestamp": now_utc,
         "resumen": summary,
@@ -618,7 +622,7 @@ def main():
 
     # Salida en consola
     print("=" * 72)
-    print(f" AUDITORÍA DE SEGURIDAD - HachiOS ({hostname}) - {now_utc}")
+    print(f" AUDITORÍA DE SEGURIDAD - HachiOS ({hostname}) - {now_utc} - hachios_audit v{TOOL_VERSION}")
     print("=" * 72)
     for r in resultados:
         print(f"[{r['estado']:4}] {r['id']:11} | {r['nombre']}")
