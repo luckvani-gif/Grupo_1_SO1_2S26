@@ -1,0 +1,70 @@
+{
+  "sistema": "HachiOS",
+  "version_herramienta": "1.0",
+  "hostname": "hachios",
+  "timestamp": "2026-12-10 04:13:01 UTC",
+  "resumen": {
+    "PASS": 8,
+    "WARN": 0,
+    "FAIL": 0,
+    "TOTAL": 8
+  },
+  "resultados": [
+    {
+      "id": "CAT-SSH-01",
+      "nombre": "Bloqueo de login directo de root por SSH",
+      "estado": "PASS",
+      "evidencia": "sshd -T -> permitrootlogin = no",
+      "detalle": "El inicio de sesión directo de root por SSH está deshabilitado."
+    },
+    {
+      "id": "CAT-SSH-02",
+      "nombre": "Autenticación SSH basada exclusivamente en clave pública",
+      "estado": "PASS",
+      "evidencia": "PubkeyAuthentication=yes, PasswordAuthentication=no, KbdInteractiveAuthentication=no, PermitEmptyPasswords=no, HostbasedAuthentication=no",
+      "detalle": "Solo se permite autenticación mediante clave pública; contraseñas deshabilitadas."
+    },
+    {
+      "id": "CAT-RED-01",
+      "nombre": "Puertos en escucha limitados a servicios autorizados",
+      "estado": "PASS",
+      "evidencia": "tcp/53 (127.0.0.54:53) -> users:((\"systemd-resolve\",pid=152,fd=19)); tcp/22 (0.0.0.0:22) -> users:((\"sshd\",pid=268,fd=6)); tcp/53 (127.0.0.53:53) -> users:((\"systemd-resolve\",pid=152,fd=17)); tcp/22 (*:22) -> users:((\"sshd\",pid=268,fd=7)); udp/53 (127.0.0.54:53) -> users:((\"systemd-resolve\",pid=152,fd=18)); udp/53 (127.0.0.53:53) -> users:((\"systemd-resolve\",pid=152,fd=16)); udp/546 ([fe80::a00:27ff:febf:ff6f]:546) -> users:((\"systemd-network\",pid=253,fd=26))",
+      "detalle": "Todos los puertos expuestos en red coinciden con los autorizados ([22])."
+    },
+    {
+      "id": "CAT-IDN-01",
+      "nombre": "Unicidad de cuenta con privilegios UID 0 (solo root)",
+      "estado": "PASS",
+      "evidencia": "Cuentas con UID 0 en /etc/passwd: root",
+      "detalle": "Únicamente la cuenta 'root' posee UID 0."
+    },
+    {
+      "id": "CAT-SRV-01",
+      "nombre": "Minimización de servicios activos y habilitados",
+      "estado": "PASS",
+      "evidencia": "Activos (14): auditd.service, dbus.service, getty@tty1.service, monitor.service, sshd.service, systemd-journald.service, systemd-logind.service, systemd-networkd.service, systemd-nsresourced.service, systemd-oomd.service, systemd-resolved.service, systemd-timesyncd.service, systemd-udevd.service, systemd-userdbd.service | Unidades innecesarias detectadas: ninguna",
+      "detalle": "Solo están activos y habilitados los servicios esenciales de HachiOS."
+    },
+    {
+      "id": "CAT-LOG-01",
+      "nombre": "Persistencia de registros en systemd-journald",
+      "estado": "PASS",
+      "evidencia": "/var/log/journal existe=True, arranques_registrados=10, consulta_arranque_anterior=OK",
+      "detalle": "Journal persistente operativo con 10 arranques registrados."
+    },
+    {
+      "id": "PROP-MON-01",
+      "nombre": "Ejecución sin privilegios y aislamiento de monitor.service",
+      "estado": "PASS",
+      "evidencia": "active=active, enabled=enabled, User=monitor, MainPID=270, NoNewPrivileges=yes, ProtectSystem=strict, ProtectHome=yes, script(uid=0 modo=0o755)",
+      "detalle": "monitor.service corre como usuario sin privilegios y cuenta con directivas de aislamiento."
+    },
+    {
+      "id": "PROP-MON-02",
+      "nombre": "Integridad y control de acceso de solo lectura del historial de métricas",
+      "estado": "PASS",
+      "evidencia": "archivo=/var/lib/monitor/estado.jsonl (uid=999, gid=998, modo=0o644, lineas=2543, formato_jsonl=OK), dir=/var/lib/monitor (modo=0o755), usuario='admin' (uid=1000): lectura=OK, escritura=BLOQUEADA",
+      "detalle": "El historial está protegido contra modificación, contiene registros válidos y respeta el acceso de lectura."
+    }
+  ]
+}
