@@ -1,10 +1,10 @@
 # Componentes principales — HachiOS
 # Perfil: Sistema mínimo de monitoreo (CPU, memoria, disco y estado de servicios),
 # historial en /var/lib/monitor/estado.jsonl, alertas en journald, gestión por SSH
-# y entorno gráfico ligero opcional (Xorg + Fluxbox).
+# y entorno gráfico ligero de administración local (Xorg + Fluxbox).
 
 [Núcleo base LFS / systemd]
-- Linux Kernel (7.1.8 en entorno de pruebas): Núcleo del sistema operativo.
+- Linux Kernel (7.1.8 al construir; actualizado a 7.3.8 el 11/12/2026 por el aviso sa-13.1-102): Núcleo del sistema operativo.
   * Propósito: Gestión de hardware, procesos, sistema de archivos, red (netfilter/nf_tables) y telemetría base.
   * Origen: Base LFS / kernel.org.
   * Detalles: Verificar periódicamente avisos de seguridad y mantener coherencia con los controles de red y monitoreo.
@@ -43,20 +43,30 @@
 - htop: Monitor interactivo de procesos y recursos en terminal.
   * Propósito: Inspeccionar procesos, hilos y consumo en tiempo real por SSH o consola sin entorno gráfico.
   * Origen: SLFS (Supplemental Linux From Scratch).
-  * Detalles: Se instalará con --prefix=/usr sobre la base LFS/BLFS; complemento visual en CLI a ps y top.
+  * Detalles: Instalado (htop 3.5.3) con --prefix=/usr sobre la base LFS/BLFS; complemento visual en CLI a ps y top.
 - nftables y sus dependencias: Framework de filtrado de paquetes y cortafuegos de red.
   * Propósito: Controlar tráfico entrante y saliente sobre netfilter/nf_tables según la política del perfil.
   * Origen: https://wiki.nftables.org.
-  * Detalles: Se instalará con --prefix=/usr; se apoya en soporte nf_tables del kernel (sin aplicar reglas hasta la fase de hardening).
+  * Detalles: Instalado (nftables 1.1.7) con --prefix=/usr; se apoya en soporte nf_tables del kernel. Las reglas (política drop, solo el puerto 22) se aplicaron en la fase de hardening: config/hardening/nftables.conf.
 
 [Entorno gráfico ligero — X Window System (BLFS)]
 - Xorg (X Window System): Servidor gráfico y subsistema X11.
-  * Estado: Pendiente de instalación.
+  * Estado: Instalado (X.Org Server 1.21.1.24, controlador modesetting con Mesa por software).
   * Propósito: Habilitar interfaz gráfica local mínima sobre el framebuffer/GPU sin depender de entornos pesados.
   * Origen: BLFS (X Window System Environment - Xorg).
   * Detalles: Prefijo /usr (configuración en /etc/X11); usar sin escucha TCP remota (-nolisten tcp) y preferiblemente iniciado bajo demanda.
 - Fluxbox: Gestor de ventanas minimalista.
-  * Estado: Pendiente de instalación.
+  * Estado: Instalado (Fluxbox 1.3.7 con xterm 411; se inicia con startx).
   * Propósito: Gestionar ventanas, menús y terminales en sesiones gráficas livianas con bajo consumo de RAM.
   * Origen: BLFS (Window Managers - Fluxbox).
   * Detalles: Instalado bajo /usr; ideal para consolas de diagnóstico o visualización rápida sin sobrecargar la VM.
+
+[Servicios de red y seguridad]
+- OpenSSH 10.5p1: Servidor SSH, único servicio de red expuesto.
+  * Propósito: Administración remota del sistema.
+  * Origen: Código fuente de OpenSSH, con la unidad sshd.service escrita a mano (config/lfs/sshd.service).
+  * Detalles: Con el hardening solo acepta clave pública y el usuario admin (AllowUsers).
+- auditd 4.2.1: Daemon de auditoría del kernel.
+  * Propósito: Registrar cambios en archivos críticos (passwd, shadow, group, gshadow, sshd_config, unidades de systemd, sysctl.d y grub.cfg).
+  * Origen: Código fuente del proyecto audit (GitHub); no está en BLFS, se compiló desde las fuentes.
+  * Detalles: Reglas en config/hardening/hachios-audit.rules; el kernel ya tenía CONFIG_AUDIT y CONFIG_AUDITSYSCALL.
