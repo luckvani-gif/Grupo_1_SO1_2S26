@@ -1,0 +1,6 @@
+{
+  "intervalo": 30,
+  "salida": "/var/lib/monitor/estado.jsonl",
+  "servicios": ["sshd"],
+  "umbrales": {"cpu": 90, "memoria": 90, "disco": 85}
+}
